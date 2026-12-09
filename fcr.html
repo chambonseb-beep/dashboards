@@ -1,0 +1,679 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FCR Suisse 1 MW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --ink:#16222B; --muted:#5A6A74; --line:#DCE2E6;
+  --accent:#1D5F7A; --accent-soft:#D6E6ED; --ch:#C8102E; --good:#1F7A4D; --warn:#A86A00;
+  --h0:#EEF3F5; --h1:#C9DDE6; --h2:#8FB8CB; --h3:#4F8DAA; --h4:#1D5F7A; --h5:#0E3446;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#0F171C;--surface:#16222A;--ink:#E4ECF0;--muted:#94A6B0;--line:#27363F;
+  --accent:#6FB3CF;--accent-soft:#1E3A48;--ch:#F0566B;--good:#5CC08C;--warn:#E0A83A;
+  --h0:#1A2830;--h1:#1E4254;--h2:#2A6682;--h3:#3F8DAF;--h4:#6FB3CF;--h5:#BFE3F1;}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#0F171C;--surface:#16222A;--ink:#E4ECF0;--muted:#94A6B0;--line:#27363F;
+  --accent:#6FB3CF;--accent-soft:#1E3A48;--ch:#F0566B;--good:#5CC08C;--warn:#E0A83A;
+  --h0:#1A2830;--h1:#1E4254;--h2:#2A6682;--h3:#3F8DAF;--h4:#6FB3CF;--h5:#BFE3F1;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 48px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+h1{font-family:var(--cond);font-weight:600;font-size:30px;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 .cross{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--ch);border-radius:3px;vertical-align:-3px;margin-right:10px}
+h1 .cross svg{width:16px;height:16px}
+.sub{color:var(--muted);margin:6px 0 0}
+.status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.dot.live{background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent)}
+h2{font-family:var(--cond);font-weight:600;font-size:17px;margin:0 0 12px;letter-spacing:.005em}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.kpis{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi .v{font-family:var(--mono);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi.main .v{font-size:34px;color:var(--accent)}
+.kpi .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.field input,.field select{font-family:var(--mono);font-size:14px;width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.field input:focus-visible,.field select:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:500 13px var(--sans);padding:6px 12px;border:0;background:var(--bg);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.hint{font-size:12px;color:var(--muted);max-width:360px}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.tip{font-family:var(--mono);font-size:12px;color:var(--muted);min-height:18px;margin-top:6px;font-variant-numeric:tabular-nums}
+.heat-wrap{overflow-x:auto}
+.legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{font-family:var(--mono);font-size:12.5px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+tr.fut td{color:var(--accent)}
+tr.na td{color:var(--muted)}
+.pill{font-family:var(--sans);font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;letter-spacing:.02em}
+.pill.na{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:78px 1fr 88px;align-items:center;gap:10px;font-family:var(--mono);font-size:12px}
+.bar .t{height:14px;background:var(--h0);border-radius:3px;overflow:hidden}
+.bar .t span{display:block;height:100%;background:var(--accent)}
+.bar .x{text-align:right;font-variant-numeric:tabular-nums}
+.cmp{--c:var(--muted)}
+.bar2{display:grid;grid-template-columns:78px 1fr 88px;gap:2px 10px;align-items:center;font-family:var(--mono);font-size:12px}
+.bar2 .t{height:12px;background:var(--h0);border-radius:3px;overflow:hidden}
+.bar2 .t span{display:block;height:100%;background:var(--accent)}
+.bar2 .t.c{height:6px;background:transparent}
+.bar2 .t.c span{background:var(--muted);opacity:.55}
+.bar2 .x{text-align:right;font-variant-numeric:tabular-nums}
+.bar2 .x.c{color:var(--muted);font-size:11px}
+.delta{font-family:var(--mono);font-size:12px;padding:1px 6px;border-radius:4px}
+.delta.up{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.delta.dn{color:var(--ch);background:color-mix(in srgb,var(--ch) 12%,transparent)}
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:end;height:220px;padding-top:8px}
+.yr{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;gap:6px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
+.yr .val{font-family:var(--mono);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.yr .col{position:relative;border-radius:4px 4px 0 0;background:var(--h2)}
+.yr .col .proj{position:absolute;left:0;right:0;bottom:100%;border:1.5px dashed var(--accent);border-bottom:0;border-radius:4px 4px 0 0;background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--accent) 14%,transparent) 5px 10px)}
+.yr.cur .col{background:var(--accent)}
+.yr.sel .col{background:var(--muted)}
+.yr .lab{font-family:var(--mono);font-size:12px;text-align:center;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.yr.cur .lab{color:var(--ink);font-weight:500}
+.yr:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.years.mkt{height:220px}
+.years.mkt .yr{cursor:default}
+.years.mkt .yr .col{background:var(--h1)}
+.years.mkt .yr.cur .col{background:var(--h3)}
+.yr .lab small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.mkt-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.mkt-head h2{margin:0}
+.notes{color:var(--muted);font-size:12.5px;line-height:1.6;max-width:78ch}
+.notes b{color:var(--ink);font-weight:500}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:1/-1}.grid2{grid-template-columns:1fr}}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}.field input,.field select{width:96px}}
+</style>
+<style>
+.period{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 18px;box-shadow:0 6px 16px -12px color-mix(in srgb,var(--ink) 45%,transparent)}
+.period .dates{display:flex;gap:12px;flex-wrap:wrap}
+.period .field input[type="date"]{width:150px}
+.period .field select{width:120px}
+.period .cov{font-size:12px;color:var(--muted);margin:0 0 0 auto;line-height:1.5;font-variant-numeric:tabular-nums}
+.seg.presets{flex-wrap:wrap}
+.seg.presets button{padding:6px 10px;white-space:nowrap}
+.kpi .n .nw{white-space:nowrap}
+.empty{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+@media (max-width:860px){.period .cov{margin-left:0}}
+@media (max-width:560px){.period{position:static;padding:12px 14px}.period .field input[type="date"]{width:138px}.seg.presets button{padding:6px 8px;font-size:12.5px;flex:1 1 auto}}
+.flex{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 28px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px}
+.flex .head{display:flex;flex-direction:column;gap:6px;min-width:0}
+.flex .big{font-family:var(--mono);font-size:38px;font-weight:500;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.flex .meta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.55}
+.flex .meta b{color:var(--ink);font-weight:500}
+.flex .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.flex .facts span{white-space:nowrap}
+.flex .facts small{font-family:var(--sans);color:var(--muted);font-size:11px;margin-right:4px;letter-spacing:.04em;text-transform:uppercase}
+.flex .go{align-self:flex-start;margin-top:8px;font:500 12.5px var(--sans);padding:5px 12px;border:1px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);cursor:pointer}
+.flex .go:hover{background:var(--accent-soft)}
+.flex .go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fbars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:118px;min-width:0}
+.fbar{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:4px}
+.fbar .fcol{display:flex;align-items:flex-end;background:var(--h1);border-radius:3px 3px 0 0;min-height:1px}
+.fbar .fcol i{display:block;width:100%;background:var(--h3);border-radius:3px 3px 0 0;min-height:1px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:8px}
+.frow .go{margin-top:0}
+.page{display:flex;flex-direction:column;gap:22px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-6px}
+.tabs button{font:500 14px var(--sans);padding:8px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.chain{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 16px;align-items:stretch;margin-top:6px}
+.step{display:grid;grid-template-rows:44px 92px auto;gap:8px;min-width:0;position:relative}
+.step .lab{align-self:end;text-align:center;font-size:13px;line-height:1.3;color:var(--ink)}
+.step .box{display:flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--accent);border-radius:4px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));padding:6px;position:relative;text-align:center}
+.step+.step .box::before{content:"";position:absolute;left:-17px;top:50%;width:14px;border-top:1.5px solid var(--accent)}
+.step+.step .box::after{content:"";position:absolute;left:-6px;top:calc(50% - 4px);border:4px solid transparent;border-left:5px solid var(--accent);border-right:0}
+.step.tot .box{background:var(--accent);color:var(--surface);font:500 14px/1.3 var(--sans)}
+.step.tot .box b{display:block;font:500 17px var(--mono);font-variant-numeric:tabular-nums;margin-top:2px}
+.step input{font:500 28px var(--mono);width:3.2ch;text-align:right;border:0;border-bottom:1.5px dashed var(--accent);background:transparent;color:var(--accent);padding:0;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.step .pc{font:500 28px var(--mono);color:var(--accent)}
+.step .op{text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.5}
+.step .op small{display:block;color:var(--muted);font-size:11.5px}
+.ratio{margin:18px 0 0;font-family:var(--cond);font-size:18px;font-weight:500;color:var(--accent);line-height:1.5}
+.ratio b{font-family:var(--mono);font-weight:500}
+.bp{display:inline-block;font:500 11.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:4px;padding:2px 6px;margin-top:4px;white-space:normal;vertical-align:middle;line-height:1.35;text-align:center}
+.step .bp{font-size:10.5px;padding:3px 5px}
+.bp .cond{display:block;font:400 11px/1.3 var(--sans);color:var(--muted);margin-top:2px}
+.reset{font:500 12.5px var(--sans);padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);cursor:pointer;margin-top:12px}
+.reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:980px){
+  .chain{grid-template-columns:1fr;gap:12px}
+  .step{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:center;gap:12px}
+  .step .lab{align-self:center;text-align:left}
+  .step .box{min-height:60px}
+  .step+.step .box::before{left:50%;top:-13px;width:0;height:10px;border-top:0;border-left:1.5px solid var(--accent)}
+  .step+.step .box::after{left:calc(50% - 4px);top:-5px;border:4px solid transparent;border-top:5px solid var(--accent);border-bottom:0}
+  .step .op{text-align:right}
+  .step input,.step .pc{font-size:24px}
+}
+@media (max-width:640px){.step{grid-template-columns:minmax(0,1fr) 120px;grid-template-rows:auto auto;gap:2px 12px}.step .lab{grid-column:1;grid-row:1;align-self:end}.step .box{grid-column:2;grid-row:1/3}.step .op{grid-column:1;grid-row:2;text-align:left;align-self:start}.step.tot .lab{display:none}.step.tot .op{grid-row:1/3;align-self:center}}
+.fbar span{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;white-space:nowrap}
+.fcmp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.fcmp:empty{display:none}
+.fcmp .cv{font-family:var(--mono);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.fcmp .cn{flex-basis:100%;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fside{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (max-width:860px){.flex{grid-template-columns:1fr}.flex .big{font-size:32px}}
+@media (max-width:420px){.fbar span{font-size:8.5px}}
+.trend{border-left:4px solid var(--muted)}
+.trend.up{border-left-color:var(--good)}.trend.dn{border-left-color:var(--ch)}
+.tr-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px 28px;align-items:start}
+.tr-head{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tr-dir{display:flex;align-items:center;gap:10px;font-family:var(--cond);font-size:26px;font-weight:600;line-height:1.1;color:var(--muted)}
+.tr-dir svg{width:30px;height:30px;flex:none}
+.trend.up .tr-dir{color:var(--good)}.trend.dn .tr-dir{color:var(--ch)}
+.tr-dir .delta{font-size:15px;font-weight:500}
+.tr-rows{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 18px;font-size:12.5px;font-variant-numeric:tabular-nums;align-items:baseline}
+.tr-rows dt{color:var(--muted)}
+.tr-rows dd{margin:0;font-family:var(--mono);font-size:14px}
+.tr-rows dd small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.tr-rows dd.now{color:var(--accent);font-size:20px;font-weight:500}
+.tr-legend i.ln{height:0;border-top:2px solid var(--accent);border-radius:0}
+.tr-legend i.hy{height:0;border-top:2px dashed var(--muted);border-radius:0}
+@media (max-width:860px){.tr-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="cross" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4z" fill="#fff"/></svg></span>Revenus FCR · batterie 1 MW / 2 MWh</h1>
+      <p class="sub" id="sub">Réglage primaire (FCR) en Suisse, prix marginal CH de la coopération FCR, blocs de 4 h.</p>
+    </div>
+    <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusTxt">Instantané intégré</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <button role="tab" id="tabDash" data-pg="dash" aria-selected="true" aria-controls="pgDash">Tableau de bord</button>
+    <button role="tab" id="tabFlex" data-pg="flex" aria-selected="false" aria-controls="pgFlex">Hypothèse flex</button>
+  </nav>
+
+  <div class="page" id="pgFlex" role="tabpanel" aria-labelledby="tabFlex" hidden>
+  <section class="panel" aria-label="Facteurs">
+    <h2>Les facteurs appliqués successivement au revenu de marché</h2>
+    <div class="chain">
+      <div class="step tot"><span class="lab"></span><div class="box"><span>Revenu de marché<b id="sM">–</b></span></div><span class="op"><small>1 MW · 100 %</small></span></div>
+      <div class="step"><label class="lab" for="fP">Puissance retenue*</label><div class="box"><input id="fP" type="number" min="0" max="100" step="1" value="80"><span class="pc">%</span></div><span class="op" id="oP">–</span></div>
+      <div class="step"><label class="lab" for="fA">Disponibilité</label><div class="box"><input id="fA" type="number" min="0" max="100" step="1" value="96"><span class="pc">%</span></div><span class="op" id="oA">–</span></div>
+      <div class="step"><label class="lab" for="fC">Frais de commercialisation</label><div class="box"><input id="fC" type="number" min="0" max="100" step="1" value="15"><span class="pc">%</span></div><span class="op" id="oC">–</span></div>
+      <div class="step tot"><span class="lab"></span><div class="box"><span>Revenu avant dégradation<b id="sPre">–</b></span></div><span class="op"><small id="pPre">–</small><span class="bp" title="Business plan, onglet Synthèse, cellule O17, si batterie standalone sans contrainte"><span style="white-space:nowrap">= BP · Synthèse!O17</span><span class="cond">(si batterie standalone sans contrainte)</span></span></span></div>
+      <div class="step"><label class="lab" for="fD">Dégradation de la flexibilité</label><div class="box"><input id="fD" type="number" min="0" max="100" step="1" value="15"><span class="pc">%</span></div><span class="op" id="oD">–</span></div>
+      <div class="step tot"><span class="lab"></span><div class="box"><span>Revenu après dégradation<b id="sPost">–</b></span></div><span class="op"><small id="pPost">–</small></span></div>
+    </div>
+    <p class="ratio">Revenu avant dégradation = <b id="rPre">–</b> du revenu de marché<br>Revenu après dégradation = <b id="rPost">–</b> du revenu de marché</p>
+    <button class="reset" id="fReset" type="button">Valeurs par défaut (80 / 96 / 15 / 15)</button>
+    <p class="notes" style="margin-top:12px"><b>Calcul.</b> Revenu de marché = Σ prix CH de chaque bloc × 1 MW sur les 12 derniers mois complets. Puis × puissance retenue × disponibilité × (1 − frais de commercialisation) = revenu avant dégradation, puis × (1 − dégradation de la flexibilité) = revenu après dégradation. Les montants sous chaque case sont le revenu cumulé après ce facteur. * Part de la puissance nominale de la batterie offerte sur le marché. Les pourcentages sont modifiables et restent mémorisés dans ce navigateur.</p>
+  </section>
+
+  <section class="flex" aria-label="Hypothèse de flex">
+    <div class="head">
+      <span class="eyebrow">Revenu après dégradation · batterie 1 MW / 2 MWh · 12 derniers mois complets</span>
+      <span class="big" id="fxVal">–</span>
+      <span class="meta" id="fxMeta">–</span>
+      <div class="fcmp" id="fxCmp"></div>
+      <div class="facts" id="fxFacts"></div>
+      <div class="frow"><button class="go" id="fxGo" type="button">Voir cette période dans le tableau de bord</button><div class="seg" role="group" aria-label="Devise"><button id="fCHF" aria-pressed="true">CHF</button><button id="fEUR" aria-pressed="false">EUR</button></div></div>
+    </div>
+    <div class="fside">
+      <span class="eyebrow" id="fxBarsLab">Par mois</span>
+      <div class="fbars" id="fxBars" role="img" aria-label="Revenu FCR par mois sur les 12 derniers mois complets, marché et après facteurs"></div>
+      <div class="legend"><i style="background:var(--h3)"></i>après facteurs&nbsp;&nbsp;<i style="background:var(--h1)"></i>revenu de marché</div>
+    </div>
+  </section>
+
+  <section class="panel trend" id="trend" aria-label="Tendance temps réel vs hypothèse">
+    <h2>Tendance : temps réel vs hypothèse</h2>
+    <div class="tr-grid">
+      <div class="tr-head">
+        <div class="tr-dir" id="trDir">–</div>
+        <dl class="tr-rows" id="trRows"></dl>
+      </div>
+      <div>
+        <svg class="chart" id="trChart" viewBox="0 0 640 220" role="img" aria-label="Revenu sur 12 mois glissants, jour par jour, comparé à l'hypothèse"></svg>
+        <div class="legend tr-legend"><i class="ln"></i>12 mois glissants (temps réel)&nbsp;&nbsp;<i class="hy"></i>hypothèse (12 mois complets)</div>
+        <div class="tip" id="trTip">Survolez la courbe pour lire un jour.</div>
+      </div>
+    </div>
+    <p class="notes" style="margin-top:10px"><b>Lecture.</b> Temps réel = revenu après facteurs sur les 365 jours se terminant à la dernière enchère connue (demain compris s'il est déjà adjugé), recalculé chaque jour. Hypothèse = même calcul sur les 12 derniers mois complets, recalé le 1er du mois. Au-dessus de la ligne pointillée, le temps réel dépasse l'hypothèse : tendance à la hausse. Écart de moins de 2 % : stable.</p>
+  </section>
+  </div>
+
+  <div class="page" id="pgDash" role="tabpanel" aria-labelledby="tabDash">
+  <section class="period" aria-label="Période">
+    <div class="dates"><div class="field"><label for="dFrom">Du</label><input id="dFrom" type="date"></div><div class="field"><label for="dTo">Au</label><input id="dTo" type="date"></div></div>
+    <div class="field"><label>Raccourcis</label><div class="seg presets" role="group" aria-label="Raccourcis de période"><button data-p="ytd" aria-pressed="true" title="Du 1er janvier à la dernière enchère connue">Depuis janvier</button><button data-p="mtd" aria-pressed="false" title="Du 1er du mois à la dernière enchère connue">Ce mois</button><button data-p="prev" aria-pressed="false" title="Le mois précédent en entier">Mois dernier</button><button data-p="d30" aria-pressed="false" title="Les 30 derniers jours">30 jours</button><button data-p="y12" aria-pressed="false" title="Les 365 derniers jours">12 mois</button></div></div>
+    <div class="field"><label for="pCmp">Comparer avec</label><select id="pCmp"><option value="">Aucune</option></select></div>
+    <p class="cov" id="cov"></p>
+  </section>
+
+  <section class="kpis" aria-label="Indicateurs clés">
+    <div class="kpi main"><span class="eyebrow">Revenu sur la période</span><span class="v" id="kTotal">–</span><span class="n" id="kTotalAlt">–</span><span class="n" id="kCmp" hidden></span></div>
+    <div class="kpi"><span class="eyebrow">Moyenne journalière</span><span class="v" id="kDay">–</span><span class="n" id="kDayN">–</span></div>
+    <div class="kpi"><span class="eyebrow">Prix moyen</span><span class="v" id="kPrice">–</span><span class="n">par MW et par heure</span></div>
+    <div class="kpi"><span class="eyebrow">Projection annuelle</span><span class="v" id="kYear">–</span><span class="n">au rythme de la période</span></div>
+  </section>
+
+  <section class="controls" aria-label="Hypothèses">
+    <div class="field"><label for="pMW">Puissance (MW)</label><input id="pMW" type="number" min="0" step="0.1" value="1"></div>
+    <div class="field"><label for="pAvail">Disponibilité (%)</label><input id="pAvail" type="number" min="0" max="100" step="1" value="100"></div>
+    <div class="field"><label for="pFee">Frais agrégateur (%)</label><input id="pFee" type="number" min="0" max="100" step="1" value="0"></div>
+    <div class="field"><label>Devise</label><div class="seg" role="group" aria-label="Devise"><button id="cCHF" aria-pressed="true">CHF</button><button id="cEUR" aria-pressed="false">EUR</button></div></div>
+    <p class="hint">Avec 2 MWh, la batterie tient 1 MW symétrique bien au-delà du critère de 15 min : toute la puissance est vendue en FCR. Le CHF utilise le cours BCE du jour.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Revenu cumulé</h2>
+      <svg class="chart" id="cum" viewBox="0 0 640 260" role="img" aria-label="Revenu cumulé sur la période"></svg>
+      <div class="tip" id="cumTip">Survolez la courbe pour lire un jour.</div>
+    </section>
+    <section class="panel">
+      <h2>Par mois</h2>
+      <div class="bars" id="months"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Revenu annuel, 5 dernières années <span class="eyebrow" style="margin-left:8px" id="yrUnit"></span></h2>
+    <div class="years" id="years"></div>
+    <p class="notes" style="margin-top:12px">Années complètes, mêmes hypothèses (puissance, disponibilité, frais, devise), indépendamment de la période choisie. * Année en cours : réalisé et, en pointillé, la projection au rythme actuel. Cliquez une année pour comparer la période avec la même période de cette année-là.</p>
+    <div class="mkt-head"><h2>Taille du marché FCR suisse</h2><span class="eyebrow" id="mktUnit"></span></div>
+    <div class="years mkt" id="mkt"></div>
+    <p class="notes" style="margin-top:12px" id="mktNote">Valeur annuelle de la demande FCR suisse = demande CH (MW, fixée chaque année) × prix CH de chaque bloc. Ne dépend pas des hypothèses de la batterie ; suit la devise choisie. * Année en cours : réalisé et projection au rythme actuel.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Prix CH par bloc de 4 h <span class="eyebrow" style="margin-left:8px">EUR/MW par bloc</span></h2>
+    <div class="heat-wrap"><svg class="chart" id="heat" role="img" aria-label="Carte de chaleur des prix par bloc et par jour"></svg><p class="empty" id="heatEmpty" hidden>Pas de détail par bloc sur cette période : il commence le 01.01.2026.</p></div>
+    <div class="legend" id="legend"></div>
+    <div class="tip" id="heatTip">Survolez une case pour le détail.</div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Derniers jours de la période</h2>
+      <div style="overflow-x:auto"><table id="recent"><thead><tr><th>Jour</th><th>00–04</th><th>04–08</th><th>08–12</th><th>12–16</th><th>16–20</th><th>20–24</th><th id="thTot">Revenu</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="panel">
+      <h2>Valeur des blocs</h2>
+      <div class="bars" id="blocks"></div>
+      <p class="notes" style="margin-top:14px" id="blocksNote">Prix moyen de chaque produit sur la période, en EUR/MW par bloc de 4 h.</p>
+    </section>
+  </div>
+
+  <section class="notes">
+    <p><b>Méthode.</b> Revenu d'un jour = Σ<sub>6 blocs</sub> prix CH [EUR/MW] × puissance × disponibilité × (1 − frais). Source : résultats d'enchères FCR (regelleistung.net, colonne du prix de règlement suisse), enchère J-1 à prix marginal. Le jour de demain figure dès que l'enchère est clôturée. Les jours sans prix CH publié (Suisse absente de l'enchère commune) comptent pour zéro. De 2021 à 2025, seul le revenu journalier est conservé ; le détail par bloc de 4 h commence en 2026.</p>
+    <p><b>Non inclus.</b> Coûts et recettes d'énergie de recharge, pertes, tarifs réseau, pénalités de non-disponibilité, dégradation. C'est un revenu brut de capacité. Les facteurs de flex (puissance retenue, frais de commercialisation, dégradation) sont sur la page « Hypothèse flex ».</p>
+  </section>
+  </div>
+</div>
+
+<script>
+/* Version publique : les données viennent de fcr-data.json (export de la base de l'artefact), pas de Claude. */
+window.claude = { use: async () => {
+  const D = await fetch("fcr-data.json", { cache: "no-cache" }).then(r => r.json());
+  return {
+    doc: p => ({ onSnapshot(cb) { const [c, i] = p.split("/"); const v = D[c] && D[c][i]; cb({ exists: !!v, data: () => v }); } }),
+    collection: c => ({ onSnapshot(cb) { const o = D[c] || {}; const docs = Object.keys(o).sort().map(id => ({ id, data: () => o[id] })); cb({ empty: !docs.length, docs }); } })
+  };
+} };
+</script>
+<script>
+const SNAPSHOT = {"2026-01-01":{"ch":[77.33,45.69,55.6,55.2,79.1,77.11],"fx":0.9296},"2026-01-02":{"ch":[64.75,68.43,64,74,34.8,46.79],"fx":0.9296},"2026-01-03":{"ch":[74.82,66.51,50.01,66.52,20,29.5],"fx":0.9296},"2026-01-04":{"ch":[60,60,60,60,39.2,36],"fx":0.9296},"2026-01-05":{"ch":[66.8,56.8,53.4,53.5,54.8,55.5],"fx":0.9289},"2026-01-06":{"ch":[62.51,65.2,74.3,58.8,69.6,54.8],"fx":0.9287},"2026-01-07":{"ch":[93.09,57.42,36,36.16,50.52,38.43],"fx":0.9304},"2026-01-08":{"ch":[71.16,58.87,63.97,45.48,69.6,54.59],"fx":0.9312},"2026-01-09":{"ch":[81.76,76.32,57.04,66.52,77.67,55.2],"fx":0.9314},"2026-01-10":{"ch":[68.65,67.23,42,49.34,34.72,32.3],"fx":0.9314},"2026-01-11":{"ch":[68.81,66.36,50,54.09,50,57.23],"fx":0.9314},"2026-01-12":{"ch":[55.5,70.1,48,50.15,40.51,36],"fx":0.9313},"2026-01-13":{"ch":[48.9,47.88,34.84,45.6,48.41,51.25],"fx":0.9311},"2026-01-14":{"ch":[55.6,40.89,34.84,34.39,46.32,28.25],"fx":0.9333},"2026-01-15":{"ch":[36.73,51.33,36,43.26,54,31.23],"fx":0.9314},"2026-01-16":{"ch":[45.35,55.6,37,39,29.14,23],"fx":0.9313},"2026-01-17":{"ch":[32.75,43.8,34,31.6,35.13,20.8],"fx":0.9313},"2026-01-18":{"ch":[33.11,32.14,28.21,34.61,38.8,18.73],"fx":0.9313},"2026-01-19":{"ch":[61.99,32,38,36.84,38.8,25.8],"fx":0.9282},"2026-01-20":{"ch":[48,51,54,37.89,45.4,28.51],"fx":0.9268},"2026-01-21":{"ch":[78.41,78.25,63.5,55.4,63.43,45.37],"fx":0.9268},"2026-01-22":{"ch":[56.34,59.8,55.78,52,72,44.4],"fx":0.9283},"2026-01-23":{"ch":[50.69,41.84,42.18,42.66,51.18,40],"fx":0.9277},"2026-01-24":{"ch":[37.01,32.18,35.34,29.82,39,17.08],"fx":0.9277},"2026-01-25":{"ch":[36.52,32.04,24.7,28,26.7,16],"fx":0.9277},"2026-01-26":{"ch":[52.49,55.6,44,38.4,46.1,31.23],"fx":0.9223},"2026-01-27":{"ch":[50.92,62,94.8,54.92,51,31.36],"fx":0.9197},"2026-01-28":{"ch":[100,63.61,61.6,51.6,33.49,24.55],"fx":0.9188},"2026-01-29":{"ch":[140,145.55,42.9,49.51,36,130.05],"fx":0.9182},"2026-01-30":{"ch":[132,94,40,40,34.75,76],"fx":0.9157},"2026-01-31":{"ch":[187.42,116,50.8,148,32.04,88],"fx":0.9157},"2026-02-01":{"ch":[168,148,152,298.04,117.6,146.83],"fx":0.9157},"2026-02-02":{"ch":[42.9,65.2,51.53,50.09,33.2,48],"fx":0.9199},"2026-02-03":{"ch":[48.33,65.2,58,60,40,46.03],"fx":0.9173},"2026-02-04":{"ch":[44,44,52.81,37.86,29.32,42.7],"fx":0.9168},"2026-02-05":{"ch":[20.67,35.2,46,33.02,32.04,28],"fx":0.9161},"2026-02-06":{"ch":[26,32,34.92,23.6,32.6,21.8],"fx":0.9175},"2026-02-07":{"ch":[40,42.2,37.85,20.1,26.29,21.2],"fx":0.9175},"2026-02-08":{"ch":[38.82,34.22,26.02,29.48,25.05,15],"fx":0.9175},"2026-02-09":{"ch":[30.96,34.07,26.3,29.76,32,27.42],"fx":0.915},"2026-02-10":{"ch":[31.96,43.2,36.29,35.07,30.86,22.28],"fx":0.9123},"2026-02-11":{"ch":[31.96,32,28.37,29.04,24,29],"fx":0.9136},"2026-02-12":{"ch":[54.16,33.94,29.28,26.01,24.33,31.23],"fx":0.9142},"2026-02-13":{"ch":[47.2,34.24,34.88,36.28,36.86,32],"fx":0.9121},"2026-02-14":{"ch":[32.4,32,32,32,32,28.95],"fx":0.9121},"2026-02-15":{"ch":[28,23.5,23.5,28,25.42,28],"fx":0.9121},"2026-02-16":{"ch":[28,28.52,36.02,31.23,32,28],"fx":0.9129},"2026-02-17":{"ch":[57.64,37.39,53.81,55.2,55,34.12],"fx":0.9116},"2026-02-18":{"ch":[52.8,38.46,42.34,39.25,40,31.23],"fx":0.9124},"2026-02-19":{"ch":[48.4,38.16,39.93,40,40.15,28],"fx":0.9119},"2026-02-20":{"ch":[47.2,34.4,40,34.53,27.77,28],"fx":0.9132},"2026-02-21":{"ch":[60,37.5,52,60,35.16,28],"fx":0.9132},"2026-02-22":{"ch":[50,40.52,41,42.88,43.81,41],"fx":0.9132},"2026-02-23":{"ch":[50,53.24,60,66.52,62.34,40],"fx":0.9145},"2026-02-24":{"ch":[44.11,54,46.89,47.3,60,48],"fx":0.912},"2026-02-25":{"ch":[60,36.14,51,46.04,52,32.03],"fx":0.913},"2026-02-26":{"ch":[63.6,35,58.7,66.68,45.11,18.04],"fx":0.914},"2026-02-27":{"ch":[62.12,36.7,90.77,110.1,49.32,23.35],"fx":0.9104},"2026-02-28":{"ch":[56.8,34.9,67.9,116.01,45.6,26.96],"fx":0.9104},"2026-03-01":{"ch":[74,44.8,116,194.68,48.43,43.56],"fx":0.9104},"2026-03-02":{"ch":[65.2,57.72,68,142.45,49.17,28.97],"fx":0.9117},"2026-03-03":{"ch":[87.2,50,64.25,132.8,68.77,27.84],"fx":0.9107},"2026-03-04":{"ch":[90.56,47.6,86.68,131.6,75.72,26.4],"fx":0.9082},"2026-03-05":{"ch":[61.56,40.36,85.5,107.62,71.6,36.76],"fx":0.9064},"2026-03-06":{"ch":[85.12,56,77.13,108.53,94.4,22.8],"fx":0.9045},"2026-03-07":{"ch":[84,56,96,140,84.84,56],"fx":0.9045},"2026-03-08":{"ch":[112,112,98,161.6,84,83.6],"fx":0.9045},"2026-03-09":{"ch":[116,88.68,115.12,136,82.43,31.42],"fx":0.9008},"2026-03-10":{"ch":[173.8,55.89,152,148,74.95,84],"fx":0.9027},"2026-03-11":{"ch":[107.09,60.8,94.27,140.2,74.44,56.74],"fx":0.9031},"2026-03-12":{"ch":[81.82,66.75,90.67,153.49,76,54.59],"fx":0.9028},"2026-03-13":{"ch":[67.6,55.2,120.5,175.5,75.8,42.4],"fx":0.9034},"2026-03-14":{"ch":[76,70.09,68.63,276.54,58.78,38.8],"fx":0.9034},"2026-03-15":{"ch":[65.6,90.17,70.53,251.2,59.6,34.69],"fx":0.9034},"2026-03-16":{"ch":[60,65.12,76.45,142.55,64.52,30.95],"fx":0.9041},"2026-03-17":{"ch":[60,50.74,73.17,95.59,81.81,38.4],"fx":0.9068},"2026-03-18":{"ch":[86.12,58.67,85.75,125.87,80.86,37.58],"fx":0.9073},"2026-03-19":{"ch":[44.49,49.67,110.16,143,88.5,40],"fx":0.9121},"2026-03-20":{"ch":[79.94,62.6,101.46,134,100,42.71],"fx":0.9096},"2026-03-21":{"ch":[79.92,60.3,94.92,122.99,75,42.72],"fx":0.9096},"2026-03-22":{"ch":[34.71,40,160,192,74.19,46.39],"fx":0.9096},"2026-03-23":{"ch":[36.31,46.81,142.08,147.32,99,40],"fx":0.9124},"2026-03-24":{"ch":[24.04,42.7,135.1,157.59,82.2,45],"fx":0.9145},"2026-03-25":{"ch":[46.65,36.59,133.95,180.08,82.35,37.58],"fx":0.9153},"2026-03-26":{"ch":[35,34.08,119.36,184.19,76.81,33],"fx":0.9151},"2026-03-27":{"ch":[34.5,33,100.1,111.25,70,29.33],"fx":0.9178},"2026-03-28":{"ch":[28,36.4,75.13,109.05,77.05,32.44],"fx":0.9178},"2026-03-29":{"ch":[66.86,47.25,114.11,150.86,89.72,62.11],"fx":0.9178},"2026-03-30":{"ch":[40,54.42,106,130.28,83.68,40.1],"fx":0.9187},"2026-03-31":{"ch":[45,45.1,102,130.15,93.02,46.38],"fx":0.9194},"2026-04-01":{"ch":[50.32,56,80.41,140.1,71.25,38.57],"fx":0.9191},"2026-04-02":{"ch":[71.35,74.83,111.31,174.68,100,52],"fx":0.9213},"2026-04-03":{"ch":[91.89,50,80,138.85,87.89,54],"fx":0.9213},"2026-04-04":{"ch":[44.1,39.5,80,141.38,73.34,41.86],"fx":0.9213},"2026-04-05":{"ch":[45,42.29,100,225.1,90,57.6],"fx":0.9213},"2026-04-06":{"ch":[74,64.07,220,424,140,81.48],"fx":0.9213},"2026-04-07":{"ch":[109.35,43.5,172.8,358.4,69.76,72.5],"fx":0.9242},"2026-04-08":{"ch":[34,62.6,126.42,178.06,95.1,71.7],"fx":0.9223},"2026-04-09":{"ch":[34.36,69.3,126.37,201.37,106.19,60],"fx":0.924},"2026-04-10":{"ch":[20,40.9,71.77,156.7,100,60],"fx":0.9241},"2026-04-11":{"ch":[32.36,33.82,109.72,211.88,105.37,60],"fx":0.9241},"2026-04-12":{"ch":[23.1,19,67.65,140,92.57,57.65],"fx":0.9241},"2026-04-13":{"ch":[40.3,45.16,60,126.67,96.25,57.73],"fx":0.9242},"2026-04-14":{"ch":[40.3,41.5,70,127.33,84.17,80],"fx":0.921},"2026-04-15":{"ch":[54,55.2,91.67,116.67,102,75],"fx":0.922},"2026-04-16":{"ch":[55.2,58.38,85.2,126.58,103,65.14],"fx":0.923},"2026-04-17":{"ch":[50,54.9,84.9,120.2,80,62.04],"fx":0.9231},"2026-04-18":{"ch":[29.76,48,84.3,113.66,72,63.45],"fx":0.9231},"2026-04-19":{"ch":[28.8,48,80.29,100,79.3,55],"fx":0.9231},"2026-04-20":{"ch":[33.02,40.52,99,100.9,92.53,48],"fx":0.9189},"2026-04-21":{"ch":[16,38.08,170.85,202.64,118.4,37.84],"fx":0.9172},"2026-04-22":{"ch":[40,42.72,139.58,202.62,153,59.7],"fx":0.9175},"2026-04-23":{"ch":[19.68,34.17,175,288.31,103.33,49.7],"fx":0.9177},"2026-04-24":{"ch":[21.44,38.84,163.1,268.99,103.43,50.67],"fx":0.9199},"2026-04-25":{"ch":[25.68,40,249.21,430.81,191.2,51.53],"fx":0.9199},"2026-04-26":{"ch":[24,27,262.7,430.2,120.36,50],"fx":0.9199},"2026-04-27":{"ch":[17.18,44,164.52,268.99,110,61.77],"fx":0.921},"2026-04-28":{"ch":[18,46.7,171.41,277.5,110,53.33],"fx":0.9238},"2026-04-29":{"ch":[16.8,40,195.05,347.47,109.8,36.89],"fx":0.9236},"2026-04-30":{"ch":[13.91,31,179.74,342.34,105,48.87],"fx":0.919},"2026-05-01":{"ch":[14.7,44.82,236.1,442.9,157.74,59.52],"fx":0.919},"2026-05-02":{"ch":[27.36,55.2,261.51,495.61,156.67,56],"fx":0.919},"2026-05-03":{"ch":[20,25.19,213.41,426.76,124,56.86],"fx":0.919},"2026-05-04":{"ch":[33,50.78,169.21,219.42,116.43,50.19],"fx":0.9173},"2026-05-05":{"ch":[37.62,51,131.4,196.04,71.8,65.47],"fx":0.9165},"2026-05-06":{"ch":[33.6,44,106.29,190.1,73.52,59.58],"fx":0.9165},"2026-05-07":{"ch":[37,50,125.38,141.29,60,62],"fx":0.9157},"2026-05-08":{"ch":[16.96,39.68,146,145,59.1,49.02],"fx":0.9156},"2026-05-09":{"ch":[13.6,29.9,164.31,192.17,96,67.5],"fx":0.9156},"2026-05-10":{"ch":[14.4,17,140,177.12,82.12,65.4],"fx":0.9156},"2026-05-11":{"ch":[12,38.02,139.14,140.79,80,42.7],"fx":0.9163},"2026-05-12":{"ch":[14,39.75,170.02,233.07,111.31,55.6],"fx":0.9172},"2026-05-13":{"ch":[15.36,40,147.52,172,75,45.03],"fx":0.9155},"2026-05-14":{"ch":[11.2,15.3,107.34,176,77.3,41],"fx":0.915},"2026-05-15":{"ch":[13.9,32,112.02,171.43,47,45.1],"fx":0.9144},"2026-05-16":{"ch":[13.6,22.8,102.59,144.72,84.13,39.68],"fx":0.9144},"2026-05-17":{"ch":[19.28,33.76,128.1,225.98,76.23,39.27],"fx":0.9144},"2026-05-18":{"ch":[20,51.2,116.2,100,75.89,83.87],"fx":0.9144},"2026-05-19":{"ch":[13.44,38.34,106.02,131.68,60.4,72.92],"fx":0.915},"2026-05-20":{"ch":[14.4,28.96,100.36,140,64,50.86],"fx":0.9165},"2026-05-21":{"ch":[19.5,34.3,97.01,131.4,62.25,64.8],"fx":0.9145},"2026-05-22":{"ch":[20,36,104.19,121.79,60,71.08],"fx":0.9119},"2026-05-23":{"ch":[12,19.34,89,195.74,85.1,57.18],"fx":0.9119},"2026-05-24":{"ch":[16,26.81,146.68,309.2,110,66.5],"fx":0.9119},"2026-05-25":{"ch":[16.4,24.02,164.36,315.24,106.67,70.22],"fx":0.9099},"2026-05-26":{"ch":[18.16,29.92,169.65,280,100,76.12],"fx":0.9136},"2026-05-27":{"ch":[29.92,54,166.19,320,93.59,72.08],"fx":0.9153},"2026-05-28":{"ch":[22.9,40,140,199.78,124.17,102.68],"fx":0.9167},"2026-05-29":{"ch":[33.36,47.46,152.25,197.6,100,85],"fx":0.9111},"2026-05-30":{"ch":[16,29.32,138.61,180,84.53,80],"fx":0.9111},"2026-05-31":{"ch":[18.48,26.2,146.39,181.57,90,76],"fx":0.9111},"2026-06-01":{"ch":[17.64,39.13,120.1,197.68,100.2,112.62],"fx":0.9128},"2026-06-02":{"ch":[40,31.96,101.46,190.2,80,60.49],"fx":0.9149},"2026-06-03":{"ch":[14.3,26.94,101.38,172,74,42.08],"fx":0.9167},"2026-06-04":{"ch":[11,19.5,89.03,172.03,56,36.92],"fx":0.9168},"2026-06-05":{"ch":[15,23.88,100,177.15,80,90.2],"fx":0.9175},"2026-06-06":{"ch":[14.8,21.64,104,110,67.2,53.6],"fx":0.9175},"2026-06-07":{"ch":[31.23,26.9,92.57,88.72,77.41,52.64],"fx":0.9175},"2026-06-08":{"ch":[16.16,38.33,103.01,160.43,80,75.47],"fx":0.9187},"2026-06-09":{"ch":[29.44,41.12,115.28,162.91,92,91.74],"fx":0.9206},"2026-06-10":{"ch":[40,45.4,111.31,166.78,76,89.96],"fx":0.9222},"2026-06-11":{"ch":[27.1,39.2,100,140,56,85.1],"fx":0.9221},"2026-06-12":{"ch":[14.25,22,88,102.41,42.59,74.42],"fx":0.9217},"2026-06-13":{"ch":[12,26,103.15,209.02,113.32,78.09],"fx":0.9217},"2026-06-14":{"ch":[39.68,35.21,131.44,239.09,123.3,85.6],"fx":0.9217},"2026-06-15":{"ch":[40,56,198.8,222,133,80],"fx":0.9212},"2026-06-16":{"ch":[45.96,48,135.17,181.1,117.76,96.45],"fx":0.9224},"2026-06-17":{"ch":[42.4,56.68,111.31,120,89.65,92],"fx":0.9193},"2026-06-18":{"ch":[40.52,50,129.48,149.32,135.2,104.2],"fx":0.9218},"2026-06-19":{"ch":[45.28,46.94,100.28,133.78,60,102.84],"fx":0.9248},"2026-06-20":{"ch":[40.7,59.74,153.2,133.78,90.79,99],"fx":0.9248},"2026-06-21":{"ch":[40,88.68,141,144.85,101.35,84.27],"fx":0.9248},"2026-06-22":{"ch":[56,47.33,128,180,137.5,130.29],"fx":0.9257},"2026-06-23":{"ch":[82.04,65.5,175.78,189.78,227.52,237.7],"fx":0.9225},"2026-06-24":{"ch":[71.4,65.04,185,185.24,161,202.79],"fx":0.9216},"2026-06-25":{"ch":[77.26,51.36,149.08,215.32,172,245.12],"fx":0.9223},"2026-06-26":{"ch":[72,55.2,180,215.08,160,200.19],"fx":0.9218},"2026-06-27":{"ch":[90.75,62.44,187.76,256.16,143.49,133.38],"fx":0.9218},"2026-06-28":{"ch":[89.88,120.94,192.3,200,120.2,90.17],"fx":0.9218},"2026-06-29":{"ch":[77.54,64.65,134.3,198.5,156,263.5],"fx":0.9222},"2026-06-30":{"ch":[87.2,76.2,138.08,183.37,149.04,242.48],"fx":0.9224},"2026-07-01":{"ch":null,"fx":0.9234},"2026-07-02":{"ch":[53.09,39.84,168,164.66,105,97],"fx":0.92},"2026-07-03":{"ch":[40,40,166.01,168.75,110.25,113.44],"fx":0.919},"2026-07-04":{"ch":[98,45.96,186.02,324.58,117.61,101.09],"fx":0.919},"2026-07-05":{"ch":[80.85,36,98.73,199.52,116.85,80],"fx":0.919},"2026-07-06":{"ch":[50.57,42.19,120,147.35,108.15,55.6],"fx":0.9201},"2026-07-07":{"ch":[56,48.37,139.14,187.34,123.3,91.35],"fx":0.9218},"2026-07-08":{"ch":null,"fx":0.9222},"2026-07-09":{"ch":[45.22,39.72,102.52,164.96,120,60],"fx":0.9227},"2026-07-10":{"ch":[51.1,43.08,126.08,148.64,85,69.8],"fx":0.9223},"2026-07-11":{"ch":[44.92,36.9,119.68,120,106.35,53.81],"fx":0.9223},"2026-07-12":{"ch":[55.82,40.08,100.09,120,105.97,56.18],"fx":0.9223},"2026-07-13":{"ch":[51.2,49.75,140,214.89,112.44,66.6],"fx":0.9253},"2026-07-14":{"ch":[72.93,54.68,123.22,202.99,102.86,80],"fx":0.9257},"2026-07-15":{"ch":[64,52.09,101.42,234.57,97.8,78.62],"fx":0.9256},"2026-07-16":{"ch":[60.16,60,97.62,180,113.47,100],"fx":0.925},"2026-07-17":{"ch":[56,53.84,95.15,144.72,60,55.84],"fx":0.9228},"2026-07-18":{"ch":[52,40,79,95.23,72.2,75],"fx":0.9228},"2026-07-19":{"ch":[57.34,47.36,84,100,67.17,77.26],"fx":0.9228},"2026-07-20":{"ch":[59.76,51.7,110.16,144.7,99.2,53.51],"fx":0.9236},"2026-07-21":{"ch":[55.6,51.1,110.31,135.35,88,68.4],"fx":0.9259},"2026-07-22":{"ch":[67.52,50.56,115.28,188.1,96.41,64.94],"fx":0.9268},"2026-07-23":{"ch":[72,60.7,105.26,202.28,132.01,70.94],"fx":0.9295},"2026-07-24":{"ch":[60,53.53,112.01,179.64,98,77],"fx":0.9302},"2026-07-25":{"ch":[54.88,48.82,97.55,126.86,104.42,80.12],"fx":0.9302},"2026-07-26":{"ch":[54.64,35,100,132.12,80,71.58],"fx":0.9302},"2026-07-27":{"ch":[51.6,49.2,130.01,220.28,160,78.09],"fx":0.9284},"2026-07-28":{"ch":[74.33,59.23,147.2,224.49,136.01,121.08],"fx":0.9319},"2026-07-29":{"ch":[72.38,56.16,121.81,203.28,127.19,99.1],"fx":0.9332},"2026-07-30":{"ch":[74.58,64.59,129.91,213.69,123.58,81.6],"fx":0.9324},"2026-07-31":{"ch":[47.3,64.16,118.01,193.74,106.81,66.15],"fx":0.9304},"2026-08-01":{"ch":[52.76,48.82,86.74,150.31,100,70.29],"fx":0.9304},"2026-08-02":{"ch":[47.84,40,119.91,160,108.97,55.75],"fx":0.9304},"2026-08-03":{"ch":[43.71,60,140,202.28,104.58,55.39],"fx":0.932},"2026-08-04":{"ch":[66.73,60,113.21,198.68,101.46,67.91],"fx":0.9319},"2026-08-05":{"ch":[56.88,88,147.08,196.69,108.41,79],"fx":0.9345},"2026-08-06":{"ch":[55.23,69.51,140,203.65,108.97,42.36],"fx":0.9346},"2026-08-07":{"ch":[66.83,68.06,140,175.58,88,54.41],"fx":0.9347},"2026-08-08":{"ch":[56,76.43,111.68,150.27,126.3,56],"fx":0.9347},"2026-08-09":{"ch":[52.12,76.9,160,173.52,117.69,52.2],"fx":0.9347},"2026-08-10":{"ch":[54.64,48.82,150.86,172.59,100,40],"fx":0.934},"2026-08-11":{"ch":[95,94.2,148.95,192,106.56,51],"fx":0.9351},"2026-08-12":{"ch":[59.19,59.76,151.37,202.78,113.2,65.3],"fx":0.9366},"2026-08-13":{"ch":[67.48,51.13,139,290.02,130.1,81.68],"fx":0.9373},"2026-08-14":{"ch":[82.1,87.5,162.46,283.82,169.73,107.12],"fx":0.939},"2026-08-15":{"ch":[63.82,69.92,152.02,200,128,55.6],"fx":0.939},"2026-08-16":{"ch":[108.09,94.12,199,333.98,139,67.08],"fx":0.939},"2026-08-17":{"ch":[97.55,74.76,160,245.2,139.57,80],"fx":0.9389},"2026-08-18":{"ch":[97.5,82,180,202.44,123.63,67],"fx":0.9406},"2026-08-19":{"ch":[68.73,65.1,120.1,200.2,88.8,65.06],"fx":0.9402},"2026-08-20":{"ch":[63,56,100,187.56,80,63.9],"fx":0.9333},"2026-08-21":{"ch":[56,52.53,90.75,146.95,71.97,56.53],"fx":0.9353},"2026-08-22":{"ch":[52,55.2,110.4,156,92.5,50.54],"fx":0.9353},"2026-08-23":{"ch":[53.42,55.61,163.89,180,105,47.77],"fx":0.9353},"2026-08-24":{"ch":[44,34.32,119.6,140,85,57.34],"fx":0.9362},"2026-08-25":{"ch":[52,59.84,107.41,191.3,91,57.08],"fx":0.9361},"2026-08-26":{"ch":[63.33,68.36,129.02,202.78,106.95,56.72],"fx":0.938},"2026-08-27":{"ch":[55.2,48,100,180.04,78.85,47.29],"fx":0.9376},"2026-08-28":{"ch":[59.2,46.17,121.06,161.16,70,56],"fx":0.9364},"2026-08-29":{"ch":[60.07,82.29,129.61,138.88,116.24,55],"fx":0.9364},"2026-08-30":{"ch":[40,40.61,102.9,125.6,88.6,40],"fx":0.9364},"2026-08-31":{"ch":[40.8,39.06,115.62,200,92.52,59.29],"fx":0.9376},"2026-09-01":{"ch":[73.14,52,114,210,101.14,63.61],"fx":0.9394},"2026-09-02":{"ch":[85.04,51.96,118.2,167.02,85.69,60.72],"fx":0.9424},"2026-09-03":{"ch":[70,52,103.47,195.36,80,64.06],"fx":0.939},"2026-09-04":{"ch":[44,40.31,109.2,135.35,71.19,57.6],"fx":0.9405},"2026-09-05":{"ch":[39.69,40,100.9,94.03,90.2,49.1],"fx":0.9405},"2026-09-06":{"ch":[48,48.82,102.13,84.28,99.51,55],"fx":0.9405},"2026-09-07":{"ch":[48,48,123.98,202.28,100,64.48],"fx":0.9405},"2026-09-08":{"ch":[80.72,60,125.14,202.28,85.29,57.5],"fx":0.9425},"2026-09-09":{"ch":[58.29,64,105.64,170.16,84.63,57.8],"fx":0.9404},"2026-09-10":{"ch":[48,48,134.87,164.41,84.81,68.82],"fx":0.9432},"2026-09-11":{"ch":[44.16,38.49,82.06,132.16,104.49,71.29],"fx":0.9451},"2026-09-12":{"ch":[40,48.23,115.96,133.45,132,82.3],"fx":0.9451},"2026-09-13":{"ch":[50,48.33,128.01,172.93,117.52,71.1],"fx":0.9451},"2026-09-14":{"ch":[52,55.12,139.16,202.28,153.19,96.14],"fx":0.9431},"2026-09-15":{"ch":[72.86,52,139.17,210.42,196.8,100],"fx":0.9441},"2026-09-16":{"ch":[72.14,44.76,102.21,165.32,92.8,85],"fx":0.9449},"2026-09-17":{"ch":[54,49.93,131.21,189.77,128,75],"fx":0.9466},"2026-09-18":{"ch":[43.36,39.51,116,158.92,118.07,48],"fx":0.9462},"2026-09-19":{"ch":[58.29,59.71,126,116.58,160,71.1],"fx":0.9462},"2026-09-20":{"ch":[40,40,112.4,113.9,110,71.1],"fx":0.9462},"2026-09-21":{"ch":[55.6,72.65,137.7,210,112,66],"fx":0.9438},"2026-09-22":{"ch":[46.04,53.78,110,153.09,160,61.33],"fx":0.9393},"2026-09-23":{"ch":[44.4,72.97,175.76,175.1,192,104],"fx":0.939},"2026-09-24":{"ch":[64,95.42,160,172.03,141.1,72],"fx":0.9409},"2026-09-25":{"ch":[44,88.37,130.81,140.66,154.01,84.63],"fx":0.9409}};
+const SNAPSHOT_AT = "25.09.2026";
+const HIST_SNAPSHOT = {"2021":{"eur":"115,112,101,95,99,117,102,86,98,113,123,118,114,113,130,142,178,129,108,151,180,149,109,215,105,110,100,92,154,108,237,164,128,137,151,127,206,327,186,176,134,108,69,177,122,124,101,144,114,,258,157,116,115,174,124,100,109,133,117,88,107,106,79,104,107,102,72,91,198,203,322,409,257,143,104,99,146,159,232,172,139,132,133,123,231,254,219,145,175,145,261,253,232,364,264,247,223,190,223,218,223,326,336,392,384,335,309,499,496,237,473,332,337,311,346,376,315,290,,271,251,257,712,515,367,349,412,599,440,489,447,450,537,460,491,456,444,354,351,415,701,790,950,572,453,370,378,259,279,256,262,289,251,266,277,263,308,313,313,323,345,565,544,332,310,320,309,274,238,298,312,310,335,379,350,375,403,324,327,313,305,282,259,282,307,316,293,328,302,354,439,320,318,378,373,424,571,866,411,392,400,392,358,358,390,341,340,332,403,344,633,406,331,309,306,316,391,345,679,403,327,317,308,310,467,442,421,434,366,321,312,295,263,324,270,264,236,191,229,213,307,424,333,431,399,424,303,364,395,403,409,302,379,339,346,372,356,413,315,293,322,309,347,351,519,446,,523,584,489,792,770,760,1037,,576,566,593,443,548,747,863,679,878,1052,1333,1267,1386,1468,1105,1551,1804,1209,1028,1167,1097,911,879,1068,1127,1053,687,887,881,916,789,630,639,580,930,563,709,590,691,675,682,541,328,382,304,422,368,865,729,542,651,571,436,580,384,624,501,657,586,590,907,1001,1046,533,629,747,435,429,466,752,486,452,508,422,262,376,988,515,272,458,758,811,565,886,389,430,368,485,942","chf":"124,121,109,102,107,126,110,94,106,122,134,128,124,123,140,153,192,139,117,162,194,160,117,232,113,118,107,99,167,117,255,178,138,148,163,138,223,354,202,190,145,116,74,191,132,134,109,155,123,,280,171,127,126,192,137,110,120,146,129,98,119,117,87,115,119,113,80,101,219,225,357,454,284,158,115,109,162,176,256,190,153,146,146,136,257,282,242,161,193,161,290,281,257,404,293,272,246,209,246,240,245,359,371,433,423,368,340,549,548,261,522,367,372,343,383,415,348,320,,298,276,283,781,565,402,383,452,657,482,537,490,493,588,503,538,499,487,390,386,454,768,866,1041,628,497,405,414,283,306,281,288,317,275,292,304,288,337,341,342,352,376,615,592,362,338,348,338,300,260,326,342,340,367,416,383,410,442,355,359,344,335,309,284,309,336,346,320,356,328,385,476,347,345,410,403,460,620,940,446,425,434,425,388,388,422,370,367,359,434,371,681,437,356,331,328,339,419,370,728,434,353,343,333,335,506,479,453,465,393,345,334,316,282,348,290,284,255,206,248,230,331,458,362,467,433,460,329,396,428,438,445,327,411,368,376,405,386,449,344,320,352,337,376,380,562,483,,567,633,530,857,834,820,1119,,620,608,636,475,588,801,927,728,942,1127,1425,1359,1487,1575,1184,1663,1937,1293,1096,1245,1170,971,939,1140,1201,1117,729,941,930,970,834,665,675,612,982,596,751,622,730,714,721,571,346,402,320,444,385,905,763,567,683,599,457,606,402,652,523,686,611,614,942,1039,1087,556,655,780,454,447,486,784,506,470,529,442,272,392,1028,537,283,477,789,843,587,921,405,446,382,503,974","missing":4},"2022":{"eur":"715,831,656,408,504,335,336,436,661,381,512,362,318,239,154,454,383,223,406,420,334,433,328,358,450,384,368,397,555,724,507,556,593,527,507,686,997,570,700,400,380,258,257,542,467,303,418,728,614,762,692,492,742,556,418,391,296,140,375,479,343,393,412,1077,585,890,676,1645,885,981,1237,1054,567,514,494,534,613,521,778,604,533,434,550,588,609,512,674,562,663,494,316,239,386,323,463,642,639,842,755,1184,534,525,483,472,788,535,501,649,603,541,577,512,704,525,464,404,648,550,455,368,566,499,531,620,595,592,549,397,615,565,666,644,568,450,325,370,293,386,351,294,539,262,283,500,453,779,393,489,294,223,198,242,303,329,267,304,555,458,454,578,506,312,505,412,372,324,281,274,549,641,378,301,316,497,382,460,464,561,551,614,766,674,439,455,442,546,554,471,571,822,937,764,716,642,857,856,1239,1585,663,541,591,431,397,405,436,354,444,356,330,482,640,391,476,485,404,400,337,656,852,615,643,623,731,803,703,699,916,671,541,591,583,1907,1300,996,1369,1609,949,593,712,781,852,906,864,688,465,829,817,671,513,395,463,390,675,603,698,560,547,624,669,716,935,537,623,810,830,529,383,357,632,521,530,462,565,879,1472,1742,1219,976,668,558,585,744,754,733,717,622,637,896,907,918,1035,1138,906,692,919,505,942,683,536,405,427,397,407,416,733,799,505,365,421,536,581,643,634,540,439,386,431,334,366,355,508,330,240,307,251,267,284,312,269,280,277,443,392,396,515,507,522,585,393,537,462,448,374,432,452,307,389,349,365,377,412,310,712,452,389,364,334,565,619,1368,487,439,461,497,585","chf":"739,859,680,423,523,348,350,455,689,398,537,380,332,250,160,474,400,232,422,436,346,448,339,369,466,398,382,412,576,751,528,576,616,548,536,725,1053,602,739,422,401,273,272,572,489,318,440,762,642,797,723,511,773,580,431,406,307,146,387,490,350,400,415,1083,588,896,684,1678,909,1004,1265,1078,581,531,511,555,632,537,802,621,548,446,562,600,622,523,691,583,684,507,323,244,394,330,470,654,651,855,766,1203,543,532,489,481,803,545,511,661,615,555,596,530,728,542,476,413,663,562,466,377,579,512,546,640,616,617,572,414,643,592,696,669,590,468,338,387,306,405,360,302,554,269,291,517,465,801,403,502,302,230,204,249,311,338,275,313,573,477,476,607,526,325,526,427,386,338,285,277,555,647,385,307,321,504,384,463,467,569,556,614,763,676,440,456,444,542,548,467,566,815,928,757,707,631,843,843,1220,1561,657,537,585,427,390,398,429,349,434,348,321,470,623,381,463,472,395,390,329,642,833,601,628,605,710,778,681,677,882,646,524,572,560,1834,1250,954,1314,1540,913,571,687,753,824,883,846,674,457,815,804,654,500,385,451,377,651,583,675,541,526,598,641,685,895,518,601,774,803,506,366,341,604,495,500,441,541,840,1407,1682,1191,952,648,541,568,721,730,709,693,605,622,874,885,896,1014,1117,891,682,905,497,928,676,531,403,424,394,404,413,724,788,499,360,415,528,574,637,626,531,432,380,425,326,358,347,499,326,237,304,246,262,278,306,264,275,272,437,386,391,508,499,514,575,389,530,457,443,368,426,445,303,384,344,360,373,407,306,704,445,383,359,330,557,611,1350,481,433,453,489,576","missing":0},"2023":{"eur":"560,395,368,676,431,362,352,636,420,336,603,557,414,461,395,407,319,384,354,371,264,281,321,318,388,285,251,167,359,395,427,503,520,413,429,590,303,258,195,247,215,382,365,349,323,337,315,395,525,453,404,499,243,226,363,717,491,380,424,423,384,319,371,340,390,339,281,268,236,326,427,796,755,540,489,381,423,431,289,233,543,345,364,527,535,501,376,265,347,376,273,272,213,211,179,175,163,139,121,171,268,298,184,187,202,203,208,240,332,294,175,207,210,220,190,189,190,172,215,478,435,254,214,198,164,164,292,217,224,200,159,187,141,202,254,303,243,240,189,230,242,233,223,228,394,358,355,390,377,326,265,278,200,262,327,,183,190,245,227,465,426,273,235,212,206,162,159,759,388,131,121,102,92,155,211,191,193,165,136,121,341,393,555,254,225,204,154,237,350,293,175,204,183,116,203,515,188,162,199,142,135,207,330,188,184,132,105,100,186,197,211,148,193,268,135,296,626,585,447,331,201,203,181,206,168,170,222,197,199,196,217,204,187,148,157,126,254,165,176,139,202,257,167,147,209,175,167,200,151,138,164,188,143,161,258,288,200,208,303,200,347,316,279,188,266,343,360,214,297,226,240,388,472,306,500,411,330,346,503,432,364,422,505,399,437,507,596,400,253,222,322,419,460,461,330,318,228,234,196,377,461,449,364,495,524,582,1061,606,604,496,373,319,246,223,206,246,365,335,295,206,197,539,489,314,241,344,445,313,236,208,256,257,260,254,165,160,206,200,225,199,172,176,306,225,147,154,188,183,227,371,302,305,334,355,466,668,688,657,600,499,543,523,481,442","chf":"551,390,363,665,424,358,347,627,414,333,601,560,416,463,397,408,319,380,351,370,263,280,321,319,389,285,251,167,360,397,428,502,520,412,429,589,302,256,193,244,212,377,360,344,319,333,311,390,520,448,398,492,240,223,360,710,486,378,422,423,383,318,369,339,388,338,279,265,232,320,420,776,739,525,480,375,417,425,287,232,541,344,360,520,528,494,374,264,345,375,272,271,212,210,178,172,161,137,119,168,265,293,180,184,199,200,204,236,326,288,171,203,205,216,185,185,187,170,212,470,428,250,210,194,161,162,287,213,220,195,155,182,137,197,248,295,237,233,184,224,235,226,217,222,382,348,344,379,365,316,258,271,195,256,319,,178,184,239,220,452,414,266,230,207,201,159,156,742,379,128,119,100,90,151,206,186,189,162,133,119,333,385,544,248,220,199,150,231,341,285,170,197,176,112,196,497,182,156,192,136,130,200,317,180,177,126,100,95,178,188,203,142,186,257,129,284,601,563,429,319,193,195,174,198,162,163,213,188,191,188,207,195,179,141,150,121,243,158,169,133,193,247,160,141,200,167,159,191,145,132,157,180,137,154,247,276,191,199,290,191,333,304,269,182,256,331,348,207,288,219,232,375,456,295,483,396,318,334,484,416,349,405,484,382,417,484,569,380,241,211,305,396,435,435,312,302,216,222,186,358,438,430,349,474,504,560,1021,583,582,477,358,307,237,215,199,238,353,323,285,199,190,520,472,304,232,332,429,302,227,200,247,248,248,242,158,152,195,189,212,188,162,166,289,213,138,146,179,173,215,352,287,288,316,335,439,629,648,618,565,471,505,484,446,410","missing":1},"2024":{"eur":"518,435,422,459,334,279,265,269,243,272,215,205,230,187,193,202,198,185,203,169,212,225,253,277,287,259,249,243,212,203,185,173,186,400,274,260,259,234,182,195,175,180,176,187,158,142,137,124,155,148,171,195,214,261,232,215,164,136,153,298,148,126,143,150,144,134,156,170,203,210,198,172,151,154,149,165,189,171,166,188,190,191,234,339,254,272,261,260,297,322,339,382,352,376,379,291,335,351,432,337,595,561,520,607,856,552,591,422,361,398,503,485,427,285,368,344,394,411,567,425,338,569,509,376,406,471,346,318,385,504,449,598,621,535,619,788,802,545,622,881,681,603,669,525,358,453,548,368,315,400,337,286,435,474,423,456,589,703,627,956,1059,662,580,626,485,438,696,856,600,600,720,629,547,715,765,609,583,548,432,490,511,544,585,507,422,667,641,732,778,637,565,438,304,262,565,738,469,469,445,439,477,518,478,339,338,467,516,455,464,812,440,415,351,345,344,424,509,326,302,339,376,399,605,663,461,477,409,501,417,460,448,458,536,707,646,687,714,810,490,477,477,529,431,508,504,342,401,488,469,424,392,457,302,488,392,376,488,530,562,392,401,454,444,605,562,606,462,417,438,449,570,703,601,450,494,416,328,380,389,439,329,345,,333,350,403,450,339,376,604,369,276,271,364,338,303,289,249,320,237,262,269,253,193,156,209,192,198,227,328,355,413,323,260,263,329,311,416,378,282,187,233,287,262,298,276,252,263,226,433,290,353,336,413,369,364,367,280,334,262,283,183,186,254,237,303,491,584,164,250,302,256,316,273,349,321,400,320,302,278,225,181,152,221,183,450","chf":"480,405,393,427,312,260,247,251,226,254,201,192,215,175,181,189,186,175,192,159,200,213,239,261,271,243,234,228,198,190,173,161,173,372,255,243,243,220,172,184,165,170,166,177,150,135,130,118,147,141,163,186,204,248,221,205,156,130,145,284,142,120,137,144,138,129,150,163,195,201,190,165,145,148,143,158,182,164,160,182,186,186,228,330,247,266,256,254,290,314,331,373,344,368,373,285,328,343,423,331,583,549,506,589,832,537,574,409,350,385,487,469,414,277,360,337,385,402,555,415,330,557,496,366,396,459,338,311,376,492,439,584,607,523,607,772,788,537,613,868,673,596,663,520,355,450,544,365,312,396,330,281,427,465,413,443,571,681,608,927,1027,638,558,603,469,417,663,816,574,571,685,600,522,681,730,584,558,525,414,472,492,524,567,491,410,649,624,712,757,618,548,426,296,255,550,719,457,458,432,424,462,502,463,328,327,449,492,436,445,779,421,399,334,326,324,400,480,304,282,319,353,376,571,626,438,452,389,478,398,438,428,437,510,672,613,651,677,767,464,451,447,495,406,479,475,322,377,458,440,397,367,428,283,456,367,354,458,498,528,368,377,427,420,574,533,575,437,394,416,425,537,662,566,425,464,391,308,357,365,412,309,325,,313,329,378,422,319,353,567,346,260,254,342,317,284,270,233,301,222,246,252,237,182,147,197,181,187,213,308,333,390,304,244,247,308,291,391,354,265,176,219,269,244,279,256,233,244,210,404,270,328,313,385,343,339,342,261,311,244,263,170,173,236,220,281,458,548,154,235,283,241,296,254,325,299,372,299,283,260,211,170,143,207,173,424","missing":1},"2025":{"eur":"245,226,190,121,152,268,315,294,308,301,247,260,228,222,269,297,232,168,134,233,388,336,275,264,201,230,259,304,289,322,255,224,235,258,278,273,236,225,214,192,173,220,217,282,263,344,209,283,332,343,319,258,326,333,348,307,341,352,409,418,565,466,420,444,515,626,689,826,789,826,936,1062,1059,956,951,1018,1055,921,766,539,828,621,410,497,354,415,554,617,1060,960,909,950,1138,1288,1677,1791,1448,1525,1368,1214,1144,1220,1517,956,1018,839,830,1054,1202,1040,909,758,629,600,497,823,1250,483,505,436,896,762,659,512,588,681,589,424,449,442,754,734,695,837,1019,778,915,899,731,680,634,648,503,466,534,498,562,477,398,474,423,450,473,634,455,407,420,373,463,484,428,391,422,372,364,339,435,418,392,460,476,456,699,534,994,713,463,392,422,612,649,669,640,471,468,463,535,412,526,575,440,357,324,384,319,375,307,370,334,325,342,264,391,443,363,316,279,301,343,454,401,374,298,261,343,415,506,586,428,366,312,381,374,352,470,393,324,316,295,447,485,368,331,352,478,425,556,517,522,451,412,367,387,374,347,316,461,313,285,384,403,339,329,324,375,373,405,441,518,495,571,569,579,539,392,533,458,515,384,365,324,329,395,465,510,391,337,376,442,427,438,485,462,362,386,333,411,339,290,246,279,265,269,329,480,321,428,356,344,441,507,358,353,261,297,253,281,299,281,284,255,212,124,245,227,244,261,240,404,295,287,294,242,251,196,135,138,260,294,373,283,232,189,187,198,201,249,269,193,147,163,204,224,198,193,170,138,141,166,193,151,153,111,138,149,153,343,444,336,416,388,507,356,130,113","chf":"231,211,178,113,143,251,297,276,289,284,232,245,213,208,252,278,218,158,126,220,366,318,260,251,191,219,245,287,273,304,240,212,222,242,261,257,221,212,202,181,162,207,205,265,248,325,198,267,313,324,300,243,307,313,328,288,321,331,384,393,530,440,393,422,492,598,659,790,750,794,901,1018,1021,922,916,978,1013,882,733,514,790,592,391,474,338,395,527,587,1010,915,865,907,1086,1212,1578,1685,1358,1425,1269,1129,1058,1129,1404,892,941,777,771,980,1117,967,845,706,590,563,468,775,1177,455,474,409,841,712,616,479,549,636,552,395,419,413,706,688,650,786,956,730,859,843,687,637,593,605,468,434,497,466,528,446,372,443,395,420,442,593,426,381,394,350,434,453,402,368,398,348,341,317,409,393,369,432,448,430,658,502,933,667,434,367,395,573,607,624,597,440,437,433,500,385,492,537,410,332,302,357,297,349,286,345,311,303,318,246,365,412,339,295,260,281,320,423,373,348,278,243,319,388,473,549,403,345,294,358,353,332,442,370,305,298,278,421,456,346,311,330,449,399,522,485,488,422,386,344,362,351,325,297,433,294,267,361,376,316,308,303,351,349,378,413,484,461,533,531,541,504,367,498,428,481,358,340,302,308,369,436,477,365,315,351,412,398,407,452,430,337,360,310,382,315,270,228,259,246,248,304,443,297,396,329,318,408,470,332,327,242,276,235,261,278,262,264,237,197,116,228,211,226,241,220,371,271,265,271,225,234,182,126,128,243,275,349,264,216,177,174,185,188,232,251,181,137,152,192,210,185,180,159,128,131,155,181,141,143,103,128,138,142,318,412,312,386,360,471,331,121,105","missing":0}};
+const BL = ["00–04","04–08","08–12","12–16","16–20","20–24"];
+const MN = ["Janv.","Févr.","Mars","Avr.","Mai","Juin","Juil.","Août","Sept.","Oct.","Nov.","Déc."];
+const MNS = ["jan","fév","mar","avr","mai","jun","jul","aoû","sep","oct","nov","déc"];
+const isDay = s => /^\d{4}-\d\d-\d\d$/.test(s);
+let DATA = SNAPSHOT, HIST_RAW = HIST_SNAPSHOT, DAYS = {}, DAYKEYS = [], cur = "CHF", cmpYear = "";
+let range = { preset: "ytd", from: "", to: "" };
+const $ = id => document.getElementById(id);
+const todayZ = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Zurich"}).format(new Date());
+const fmt = (v, d=0) => (Number.isFinite(v) ? v : 0).toLocaleString("fr-CH", {minimumFractionDigits:d, maximumFractionDigits:d}).replace(/^-/, "−");
+const money = (v, c=cur, d=0) => fmt(v, d) + " " + c;
+const addDays = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n*864e5).toISOString().slice(0,10);
+const dFR = d => { const [y,m,dd] = d.split("-"); return `${dd}.${m}.${y}`; };
+const dShort = d => `${d.slice(8,10)}.${d.slice(5,7)}`;
+const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const shiftY = (d, n) => { const y = +d.slice(0,4) - n, md = d.slice(5); return (md === "02-29" && !isLeap(y)) ? `${y}-02-28` : `${y}-${md}`; };
+function niceMax(v){ const p = Math.pow(10, Math.floor(Math.log10(v || 1))); for (const m of [1,1.5,2,2.5,3,4,5,6,8,10]) if (m*p >= v) return m*p; return 10*p; }
+function short(v){ return v >= 1000 ? fmt(v/1000, v >= 100000 ? 0 : 1) + " k" : fmt(v); }
+
+/* ---------- données : historique (revenu journalier) + année en cours (détail par bloc) ---------- */
+function buildDays(){
+  const out = {};
+  for (const y in HIST_RAW){ const h = HIST_RAW[y]; if (!h || !h.eur) continue; const E = String(h.eur).split(","), C = String(h.chf || "").split(",");
+    E.forEach((v, i) => { const d = addDays(`${y}-01-01`, i); if (!d.startsWith(y)) return; const e = v === "" ? null : +v, c = (C[i] == null || C[i] === "") ? null : +C[i]; out[d] = { eur: e, chf: c, ch: null, hist: true }; }); }
+  for (const d in DATA){ if (!isDay(d)) continue; const r = DATA[d] || {}; const ok = Array.isArray(r.ch) && r.ch.length === 6; const e = ok ? r.ch.reduce((a,b) => a+b, 0) : null, fx = +r.fx || 0.94; out[d] = { eur: e, chf: e == null ? null : e*fx, ch: ok ? r.ch : null, hist: false }; }
+  DAYS = out; DAYKEYS = Object.keys(out).sort();
+}
+function params(){ const mw = Math.max(0, +$("pMW").value || 0), av = Math.min(100, Math.max(0, +$("pAvail").value || 0))/100, fee = Math.min(100, Math.max(0, +$("pFee").value || 0))/100; return { k: mw * av * (1 - fee) }; }
+function rowsFor(from, to){ const k = params().k, out = []; if (!from || !to) return out; for (let d = from; d <= to; d = addDays(d, 1)){ const x = DAYS[d]; if (!x) continue; out.push({ d, ch: x.ch, hist: x.hist, na: x.eur == null, raw: x.eur || 0, eur: (x.eur || 0)*k, chf: (x.chf || 0)*k, fut: d > todayZ }); } return out; }
+const val = r => cur === "CHF" ? r.chf : r.eur;
+const sumV = R => R.reduce((a, r) => a + val(r), 0);
+
+/* ---------- période ---------- */
+function bounds(){ const min = DAYKEYS[0] || todayZ, max = DAYKEYS[DAYKEYS.length-1] || todayZ; const bFirst = DAYKEYS.find(d => !DAYS[d].hist) || ""; return { min, max, bFirst, anchor: max < todayZ ? max : todayZ }; }
+function presetRange(p, b){
+  const a = b.anchor; let from, to = b.max;
+  if (p === "mtd") from = a.slice(0,8) + "01";
+  else if (p === "prev"){ to = addDays(a.slice(0,8) + "01", -1); from = to.slice(0,8) + "01"; }
+  else if (p === "d30") from = addDays(b.max, -29);
+  else if (p === "y12") from = addDays(b.max, -364);
+  else from = a.slice(0,4) + "-01-01";
+  if (from < b.min) from = b.min; if (to > b.max) to = b.max; if (from > to) from = to;
+  return { from, to };
+}
+function syncRange(){
+  const b = bounds();
+  if (range.preset !== "custom"){ const r = presetRange(range.preset, b); range.from = r.from; range.to = r.to; }
+  else {
+    if (!isDay(range.from) || range.from < b.min) range.from = b.min;
+    if (!isDay(range.to) || range.to > b.max) range.to = b.max;
+    if (range.from > range.to) [range.from, range.to] = [range.to, range.from];
+  }
+  for (const id of ["dFrom","dTo"]){ $(id).min = b.min; $(id).max = b.max; }
+  $("dFrom").value = range.from; $("dTo").value = range.to;
+  document.querySelectorAll(".presets button").forEach(bt => bt.setAttribute("aria-pressed", String(bt.dataset.p === range.preset)));
+  return b;
+}
+const fullYearView = () => range.from.endsWith("-01-01") && range.to.slice(0,4) === range.from.slice(0,4);
+function fillCmp(b){
+  const sel = $("pCmp"), endY = +range.to.slice(0,4), minY = +b.min.slice(0,4), ys = [];
+  for (let y = endY - 1; y >= minY; y--) if (shiftY(range.from, endY - y) >= b.min) ys.push(String(y));
+  const multi = range.from.slice(0,4) !== range.to.slice(0,4);
+  const html = '<option value="">Aucune</option>' + ys.map(y => `<option value="${y}">${multi ? `${y} (−${endY - y} an${endY - y > 1 ? "s" : ""})` : y}</option>`).join("");
+  if (sel.innerHTML !== html) sel.innerHTML = html;
+  sel.value = ys.includes(cmpYear) ? cmpYear : "";
+  return ys.includes(cmpYear) ? cmpYear : "";
+}
+function cmpInfo(y){
+  if (!y) return null;
+  const n = +range.to.slice(0,4) - +y; if (n <= 0) return null;
+  const from = shiftY(range.from, n), to = shiftY(range.to, n);
+  const lastOfY = DAYKEYS.filter(d => d.startsWith(y)).pop() || "";
+  return { y, n, from, to, same: rowsFor(from, to), full: rowsFor(`${y}-01-01`, `${y}-12-31`), complete: lastOfY.endsWith("-12-31") };
+}
+
+
+/* ---------- hypothèse de flex : 12 derniers mois complets (1 MW / 2 MWh) ---------- */
+function flexWindow(){ const m0 = todayZ.slice(0,8) + "01", to = addDays(m0, -1), from = (+m0.slice(0,4) - 1) + m0.slice(4); return { from, to }; }
+const FX_DEF = { p: 80, a: 96, c: 15, d: 15 };
+const FX_IDS = { p: "fP", a: "fA", c: "fC", d: "fD" };
+function flexK(){
+  const c = id => Math.min(100, Math.max(0, +$(id).value || 0)) / 100;
+  const p = c("fP"), a = c("fA"), fc = c("fC"), dg = c("fD"), pre = p * a * (1 - fc);
+  return { p, a, fc, dg, pre, post: pre * (1 - dg) };
+}
+const pct = v => fmt(v * 100, 1) + " %";
+const dec = v => fmt(v, 2);
+function drawFlex(){
+  const w = flexWindow(), K = flexK(), k1 = K.post;
+  const one = (from, to) => { const out = []; for (let d = from; d <= to; d = addDays(d, 1)){ const x = DAYS[d]; out.push({ d, ok: !!x && x.eur != null, eur: x && x.eur != null ? x.eur*k1 : 0, chf: x && x.chf != null ? x.chf*k1 : 0, gEur: x && x.eur != null ? x.eur : 0, gChf: x && x.chf != null ? x.chf : 0, known: !!x }); } return out; };
+  const W0 = one(w.from, w.to), gross = W0.reduce((a, r) => a + (cur === "CHF" ? r.gChf : r.gEur), 0);
+  const s1 = gross * K.p, s2 = s1 * K.a, s3 = s2 * (1 - K.fc), s4 = s3 * (1 - K.dg);
+  $("sM").textContent = money(gross);
+  $("oP").innerHTML = `× ${dec(K.p)}<small>${money(s1)}</small>`;
+  $("oA").innerHTML = `× ${dec(K.a)}<small>${money(s2)}</small>`;
+  $("oC").innerHTML = `× (1 − ${dec(K.fc)})<small>${money(s3)}</small>`;
+  $("sPre").textContent = money(s3); $("pPre").textContent = pct(K.pre) + " du marché";
+  $("oD").innerHTML = `× (1 − ${dec(K.dg)})<small>${money(s4)}</small>`;
+  $("sPost").textContent = money(s4); $("pPost").textContent = pct(K.post) + " du marché";
+  $("rPre").textContent = pct(K.pre); $("rPost").textContent = pct(K.post);
+  const R = one(w.from, w.to), v = r => cur === "CHF" ? r.chf : r.eur, vo = r => cur === "CHF" ? r.eur : r.chf, other = cur === "CHF" ? "EUR" : "CHF";
+  const tot = R.reduce((a, r) => a + v(r), 0), totO = R.reduce((a, r) => a + vo(r), 0), unk = R.filter(r => !r.known).length, na = R.filter(r => r.known && !r.ok).length;
+  const pf = (+w.from.slice(0,4) - 1) + w.from.slice(4), pt = addDays(w.from, -1), P = one(pf, pt), ptot = P.reduce((a, r) => a + v(r), 0), pUnk = P.filter(r => !r.known).length;
+  const mPrevFrom = addDays(w.from, -1).slice(0,8) + "01", mPrevTo = addDays(w.to.slice(0,8) + "01", -1);
+  const Q = one(mPrevFrom, mPrevTo), qtot = Q.reduce((a, r) => a + v(r), 0), qUnk = Q.filter(r => !r.known).length;
+  const addM = w.to.slice(0,7), dropM = mPrevFrom.slice(0,7), mSum = (rows, m) => rows.filter(r => r.d.startsWith(m)).reduce((a, r) => a + v(r), 0);
+  const mLab = m => `${MNS[+m.slice(5)-1]}. ${m.slice(2,4)}`;
+  $("fxVal").textContent = money(tot);
+  const dl = ptot && !pUnk ? (tot / ptot - 1) * 100 : null;
+  const dm = qtot && !qUnk ? (tot / qtot - 1) * 100 : null;
+  $("fxCmp").innerHTML = dm == null ? "" : `<span class="eyebrow">vs mois dernier</span><span class="cv">${money(qtot)} <span class="delta ${dm >= 0 ? 'up' : 'dn'}">${dm >= 0 ? '+' : ''}${fmt(dm, 1)} %</span></span><span class="cn">Fenêtre ${dFR(mPrevFrom)} → ${dFR(mPrevTo)}. Écart ${tot - qtot >= 0 ? '+' : '−'}${money(Math.abs(tot - qtot))} : entrée de ${mLab(addM)} (${money(mSum(R, addM))}), sortie de ${mLab(dropM)} (${money(mSum(Q, dropM))}).</span>`;
+  $("fxMeta").innerHTML = `Du <b>${dFR(w.from)}</b> au <b>${dFR(w.to)}</b> · ${R.length} jours · ≈ ${money(totO, other)} · <b>${pct(k1)}</b> du revenu de marché (${money(gross)})` + (unk ? ` · <span style="color:var(--warn)">${unk} jour${unk > 1 ? "s" : ""} sans données</span>` : "") + (na ? ` · ${na} jour${na > 1 ? "s" : ""} sans prix CH (comptés à zéro)` : "") + `<br>Fenêtre glissante recalée chaque 1er du mois. Batterie 1 MW (2 MWh couvrent largement le critère de 15 min), facteurs ci-dessus appliqués.`;
+  const ok = R.filter(r => r.ok).length;
+  $("fxFacts").innerHTML = `<span><small>par MWh installé</small>${money(tot/2)}</span><span><small>par jour</small>${money(tot/R.length)}</span><span><small>prix moyen marché</small>${ok ? fmt(R.reduce((a, r) => a + (r.ok ? r.gEur : 0), 0) / (ok*24) || 0, 2) + " €/MW/h" : "–"}</span>` + (dl != null ? `<span><small>vs 12 mois précédents</small>${money(ptot)} <span class="delta ${dl >= 0 ? 'up' : 'dn'}">${dl >= 0 ? '+' : ''}${fmt(dl, 1)} %</span></span>` : "");
+  const M = new Map(), G = new Map(); R.forEach(r => { const kk = r.d.slice(0,7); M.set(kk, (M.get(kk) || 0) + v(r)); G.set(kk, (G.get(kk) || 0) + (cur === "CHF" ? r.gChf : r.gEur)); });
+  const ks = [...M.keys()], mx = Math.max(...G.values(), 1);
+  $("fxBarsLab").textContent = "Par mois, " + cur;
+  $("fxBars").innerHTML = ks.map(kk => { const g = G.get(kk), n = M.get(kk); return `<div class="fbar" title="${MN[+kk.slice(5)-1]} ${kk.slice(0,4)} : ${money(n)} après facteurs, marché ${money(g)}"><span class="fcol" style="height:${(g/mx*92).toFixed(1)}px"><i style="height:${g ? (n/g*100).toFixed(1) : 0}%"></i></span><span>${MNS[+kk.slice(5)-1]}</span></div>`; }).join("");
+  $("fxGo").onclick = () => { range = { preset: "custom", from: w.from, to: w.to }; cmpYear = ""; saveP(); showPage("dash"); render(); window.scrollTo(0, 0); };
+  drawTrend(k1, tot, w);
+}
+function drawTrend(k1, hyp, w){
+  const last = DAYKEYS[DAYKEYS.length-1], sec = $("trend");
+  if (!last){ sec.hidden = true; return; } sec.hidden = false;
+  const N = 365, S = 200, start = addDays(last, -(N + S - 2)), vals = [], ds = [], miss = [];
+  for (let d = start; d <= last; d = addDays(d, 1)){ const x = DAYS[d]; vals.push(x ? ((cur === "CHF" ? x.chf : x.eur) || 0) * k1 : 0); miss.push(x ? 0 : 1); ds.push(d); }
+  const P = [0], Q = [0]; vals.forEach((v, i) => { P.push(P[i] + v); Q.push(Q[i] + miss[i]); });
+  const roll = [], rd = []; for (let i = N - 1; i < vals.length; i++){ roll.push(P[i+1] - P[i+1-N]); rd.push(ds[i]); }
+  const li = roll.length - 1, now = roll[li], unk = Q[Q.length-1] - Q[Q.length-1-N];
+  const dl = hyp ? (now / hyp - 1) * 100 : 0, dir = dl > 2 ? "up" : dl < -2 ? "dn" : "eq";
+  const j30 = li - 30, m30 = j30 >= 0 ? roll[j30] : null, d30 = m30 ? (now / m30 - 1) * 100 : null;
+  const sg = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 1) + " %";
+  sec.classList.remove("up", "dn", "eq"); sec.classList.add(dir);
+  const arrow = dir === "eq" ? '<path d="M4 15h20m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : dir === "up" ? '<path d="M5 23 23 7m-11 0h11v11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M5 7l18 16m-11 0h11V12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  $("trDir").innerHTML = `<svg viewBox="0 0 30 30" aria-hidden="true">${arrow}</svg><span>${dir === "up" ? "À la hausse" : dir === "dn" ? "À la baisse" : "Stable"}</span><span class="delta ${dl >= 0 ? 'up' : 'dn'}">${sg(dl)}</span>`;
+  $("trRows").innerHTML = `<dt>Temps réel<br>12 mois glissants</dt><dd class="now">${money(now)}<small>${dFR(addDays(last, -N + 1))} → ${dFR(last)}${last > todayZ ? " (demain adjugé)" : ""}${unk ? ` · <span style="color:var(--warn)">${unk} j sans données</span>` : ""}</small></dd>`
+    + `<dt>Hypothèse<br>12 mois complets</dt><dd>${money(hyp)}<small>${dFR(w.from)} → ${dFR(w.to)}</small></dd>`
+    + `<dt>Écart</dt><dd>${now - hyp >= 0 ? "+" : "−"}${money(Math.abs(now - hyp))}<small>${sg(dl)} vs hypothèse</small></dd>`
+    + (d30 != null ? `<dt>Dynamique 30 j</dt><dd>${sg(d30)}<small>12 mois glissants au ${dFR(rd[j30])} : ${money(m30)}</small></dd>` : "");
+  const W = 640, H = 220, L = 52, Rm = 12, T = 14, B = 26, svg = $("trChart"), n = roll.length;
+  let lo = Math.min(...roll, hyp), hi = Math.max(...roll, hyp); const pad = (hi - lo) * 0.12 || hi * 0.05 || 1; lo = Math.max(0, lo - pad); hi += pad;
+  const x = i => L + (n > 1 ? i / (n - 1) : .5) * (W - L - Rm), y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  let s = "";
+  for (let i = 0; i <= 4; i++){ const v = lo + (hi - lo) * i / 4; s += `<line class="grid" x1="${L}" x2="${W-Rm}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text x="${L-6}" y="${(y(v)+3).toFixed(1)}" text-anchor="end">${short(v)}</text>`; }
+  rd.forEach((d, i) => { if (d.endsWith("-01")) s += `<line class="grid" x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${H-B}" y2="${H-B+4}"/><text x="${x(i).toFixed(1)}" y="${H-8}">${MNS[+d.slice(5,7)-1]}</text>`; });
+  const wi = rd.indexOf(w.to);
+  if (wi >= 0) s += `<line x1="${x(wi).toFixed(1)}" x2="${x(wi).toFixed(1)}" y1="${T}" y2="${H-B}" stroke="var(--line)" stroke-width="1.5"/><text x="${(x(wi)-4).toFixed(1)}" y="${T+8}" text-anchor="end">fin fenêtre hyp.</text>`;
+  const path = roll.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+  s += `<path d="${path}L${x(li).toFixed(1)},${y(hyp).toFixed(1)}L${x(0).toFixed(1)},${y(hyp).toFixed(1)}Z" fill="var(--accent-soft)" opacity=".55"/>`;
+  s += `<line x1="${L}" x2="${W-Rm}" y1="${y(hyp).toFixed(1)}" y2="${y(hyp).toFixed(1)}" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  s += `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+  const dc = dir === "up" ? "var(--good)" : dir === "dn" ? "var(--ch)" : "var(--muted)";
+  s += `<circle cx="${x(li).toFixed(1)}" cy="${y(now).toFixed(1)}" r="4.5" fill="${dc}" stroke="var(--surface)" stroke-width="2"/>`;
+  s += `<line id="trCursor" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/><rect id="trHit" x="${L}" y="${T}" width="${W-L-Rm}" height="${H-T-B}" fill="transparent"/>`;
+  svg.innerHTML = s;
+  const hit = $("trHit"), cursor = $("trCursor");
+  hit.addEventListener("pointermove", e => {
+    const bb = svg.getBoundingClientRect(), px = (e.clientX - bb.left) * W / bb.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (W - L - Rm) * (n - 1))));
+    cursor.setAttribute("x1", x(i)); cursor.setAttribute("x2", x(i)); cursor.setAttribute("opacity", 1);
+    $("trTip").textContent = `${dFR(rd[i])} · 12 mois glissants ${money(roll[i])} · ${sg(hyp ? (roll[i] / hyp - 1) * 100 : 0)} vs hypothèse`;
+  });
+  hit.addEventListener("pointerleave", () => { cursor.setAttribute("opacity", 0); $("trTip").textContent = "Survolez la courbe pour lire un jour."; });
+}
+function showPage(pg){
+  const flex = pg === "flex";
+  $("pgFlex").hidden = !flex; $("pgDash").hidden = flex;
+  $("tabFlex").setAttribute("aria-selected", String(flex)); $("tabDash").setAttribute("aria-selected", String(!flex));
+  try { localStorage.setItem("fcr-page", flex ? "flex" : "dash"); } catch(e){}
+  try { history.replaceState(null, "", flex ? "#flex" : "#"); } catch(e){}
+}
+
+/* ---------- rendu ---------- */
+function render(){
+  const b = syncRange(), R = rowsFor(range.from, range.to), n = R.length;
+  drawFlex();
+  const cy = fillCmp(b), C = cmpInfo(cy);
+  $("sub").textContent = `Réglage primaire (FCR) en Suisse, prix marginal CH de la coopération FCR, blocs de 4 h, du ${dFR(range.from)} au ${dFR(range.to)}.`;
+  $("cov").innerHTML = `Données : ${dFR(b.min)} → ${dFR(b.max)}${b.max > todayZ ? " (demain déjà adjugé)" : ""}<br>Détail par bloc depuis le ${b.bFirst ? dFR(b.bFirst) : "–"}`;
+  $("thTot").textContent = "Revenu " + cur;
+  if (!n){ ["kTotal","kDay","kPrice","kYear"].forEach(id => $(id).textContent = "–"); $("kTotalAlt").textContent = "Aucune donnée sur la période."; $("kCmp").hidden = true; drawYears(b, cy); return; }
+  const other = cur === "CHF" ? "EUR" : "CHF", tot = sumV(R), totO = R.reduce((a, r) => a + (cur === "CHF" ? r.eur : r.chf), 0);
+  const fut = R.filter(r => r.fut).length, na = R.filter(r => r.na).length, ok = n - na;
+  $("kTotal").textContent = money(tot);
+  $("kTotalAlt").textContent = `≈ ${money(totO, other)} · ${n} jour${n > 1 ? "s" : ""}` + (fut ? ` dont ${fut === 1 ? "demain" : fut + " à venir"} (déjà adjugé)` : "");
+  $("kDay").textContent = money(tot / n);
+  $("kDayN").textContent = na ? `${na} jour${na > 1 ? "s" : ""} sans prix CH` : "tous les jours avec prix CH";
+  $("kPrice").textContent = ok ? fmt(R.reduce((a, r) => a + r.raw, 0) / (ok * 24), 2) + " €" : "–";
+  $("kYear").textContent = money(tot / n * 365);
+  if (C){
+    const same = sumV(C.same), dlt = same ? (tot / same - 1) * 100 : 0;
+    $("kCmp").hidden = false;
+    const multi = range.from.slice(0,4) !== range.to.slice(0,4);
+    const lab = multi ? `Même période ${C.n === 1 ? "un an" : C.n + " ans"} plus tôt (${dFR(C.from)} → ${dFR(C.to)})` : `Même période en ${C.y} (${dShort(C.from)} → ${dFR(C.to)})`;
+    $("kCmp").innerHTML = `${lab} : ${money(same)} <span class="delta ${dlt >= 0 ? 'up' : 'dn'}">${dlt >= 0 ? '+' : ''}${fmt(dlt, 1)} %</span>` + (!multi && C.complete ? ` · année ${C.y} complète : ${money(sumV(C.full))}` : "");
+  } else $("kCmp").hidden = true;
+  drawCum(R, C); drawMonths(R, C); drawYears(b, cy); const HB = R.filter(r => !r.hist); drawHeat(HB, R.length - HB.length); drawRecent(R); drawBlocks(HB);
+}
+
+function drawYears(b, cy){
+  const curY = b.anchor.slice(0,4), byY = {};
+  for (const d of DAYKEYS){ const y = d.slice(0,4); if (y > curY) continue; (byY[y] ||= []).push(d); }
+  const ys = Object.keys(byY).sort(), past = ys.filter(y => y < curY).slice(-5);
+  const totY = y => sumV(rowsFor(byY[y][0], byY[y][byY[y].length-1]));
+  const items = past.map(y => ({ y, v: totY(y), cur: false }));
+  if (byY[curY]){ const v = totY(curY), nd = byY[curY].length; items.push({ y: curY, v, p: Math.max(0, v / nd * (isLeap(+curY) ? 366 : 365) - v), cur: true }); }
+  const max = Math.max(...items.map(i => i.v + (i.p || 0)), 1), H = 150;
+  $("yrUnit").textContent = cur + " par an";
+  $("years").innerHTML = items.map(i => `<button class="yr ${i.cur ? 'cur' : ''} ${i.y === cy ? 'sel' : ''}" data-y="${i.cur ? '' : i.y}" aria-label="${i.y} : ${money(i.v)}"><span class="val" style="margin-bottom:${i.cur ? (i.p/max*H).toFixed(1) : 0}px">${short(i.v)}${i.cur ? `<br><span style="color:var(--muted);font-size:11px">proj. ${short(i.v + i.p)}</span>` : ''}</span><span class="col" style="height:${(i.v/max*H).toFixed(1)}px">${i.cur ? `<span class="proj" style="height:${(i.p/max*H).toFixed(1)}px"></span>` : ''}</span><span class="lab">${i.y}${i.cur ? '*' : ''}</span></button>`).join("");
+  $("years").querySelectorAll(".yr").forEach(bt => bt.onclick = () => { const y = bt.dataset.y; cmpYear = (y && y !== cy) ? y : ""; saveP(); render(); });
+  drawMarket(items.map(i => i.y), byY, curY);
+}
+
+/* Demande FCR suisse (MW, constante sur l'année) — regelleistung.net, colonne CH/SWITZERLAND_DEMAND */
+const CH_DEMAND = {"2021":67,"2022":64,"2023":62,"2024":62,"2025":67,"2026":80};
+function demandFor(y){ if (CH_DEMAND[y] != null) return { mw: CH_DEMAND[y], est: false }; const ks = Object.keys(CH_DEMAND).filter(k => k <= y).sort(); return { mw: CH_DEMAND[ks[ks.length-1]] || 0, est: true }; }
+function drawMarket(ys, byY, curY){
+  const key = cur === "CHF" ? "chf" : "eur";
+  const items = ys.filter(y => byY[y]).map(y => {
+    const dm = demandFor(y), ds = byY[y];
+    const raw = ds.reduce((a, d) => a + (DAYS[d][key] || 0), 0), v = raw * dm.mw;
+    const it = { y, v, mw: dm.mw, est: dm.est, cur: y === curY };
+    if (it.cur) it.p = Math.max(0, v / ds.length * (isLeap(+y) ? 366 : 365) - v);
+    return it;
+  });
+  const max = Math.max(...items.map(i => i.v + (i.p || 0)), 1), H = 120;
+  const M = v => fmt(v / 1e6, 1) + " M";
+  $("mktUnit").textContent = "millions " + cur + " par an";
+  $("mkt").innerHTML = items.map(i => `<div class="yr ${i.cur ? 'cur' : ''}" role="img" aria-label="${i.y} : marché ${M(i.v)} ${cur}, demande ${i.mw} MW${i.cur ? ', projection ' + M(i.v + i.p) : ''}"><span class="val" style="margin-bottom:${i.cur ? (i.p/max*H).toFixed(1) : 0}px">${M(i.v)}${i.cur ? `<br><span style="color:var(--muted);font-size:11px">proj. ${M(i.v + i.p)}</span>` : ''}</span><span class="col" style="height:${(i.v/max*H).toFixed(1)}px">${i.cur ? `<span class="proj" style="height:${(i.p/max*H).toFixed(1)}px"></span>` : ''}</span><span class="lab">${i.y}${i.cur ? '*' : ''}<small>${i.mw} MW${i.est ? ' (est.)' : ''}</small></span></div>`).join("");
+}
+
+function drawCum(R, C){
+  const W=640,H=260,L=58,Rm=12,T=12,B=26, svg=$("cum"), full = fullYearView(), y0 = +range.from.slice(0,4);
+  const N = full ? (isLeap(y0) ? 366 : 365) : R.length;
+  let acc = 0; const pts = R.map(r => (acc += val(r), acc));
+  const CR = C ? (full ? C.full : C.same) : null; let cp = null; if (CR){ let a = 0; cp = CR.map(c => (a += val(c), a)); }
+  const nice = niceMax(Math.max(pts[pts.length-1] || 1, cp && cp.length ? cp[cp.length-1] : 0));
+  const x = i => L + (N > 1 ? i/(N-1) : .5)*(W-L-Rm), y = v => T + (1 - v/nice)*(H-T-B);
+  let s = "";
+  for (let i=0;i<=4;i++){ const v = nice*i/4; s += `<line class="grid" x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+3}" text-anchor="end">${short(v)}</text>`; }
+  const tick = (i, lab) => { s += `<text x="${x(i)}" y="${H-8}" text-anchor="start">${lab}</text><line class="grid" x1="${x(i)}" x2="${x(i)}" y1="${H-B}" y2="${H-B+4}"/>`; };
+  if (full){ for (let m=0;m<12;m++) tick(Math.round((Date.UTC(y0,m,1)-Date.UTC(y0,0,1))/864e5), MNS[m]); }
+  else if (N > 62){ const multi = R[0].d.slice(0,4) !== R[N-1].d.slice(0,4); const step = N > 500 ? 3 : 1; R.forEach((r,i) => { if (r.d.endsWith("-01")){ const m = +r.d.slice(5,7) - 1; if (m % step === 0) tick(i, MNS[m] + (multi && m === 0 ? " " + r.d.slice(2,4) : "")); } }); }
+  else { const step = Math.max(1, Math.ceil(N/7)); R.forEach((r,i) => { if (i % step === 0) tick(i, dShort(r.d)); }); }
+  if (cp && cp.length){
+    const cpath = cp.map((v,i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+    s += `<path d="${cpath}" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    s += `<text x="${x(cp.length-1)-4}" y="${y(cp[cp.length-1])-6}" text-anchor="end" style="fill:var(--muted)">${C.y} · ${short(cp[cp.length-1])}</text>`;
+  }
+  const li = R.length - 1, path = pts.map((v,i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+  if (li > 0) s += `<path d="${path}L${x(li)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--accent-soft)" opacity=".7"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+  s += `<circle cx="${x(li)}" cy="${y(pts[li])}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`;
+  if (full){ const lx = x(li), near = lx > W - Rm - 40; s += `<text x="${near ? lx - 8 : lx + 8}" y="${y(pts[li]) + (near ? -8 : 4)}" text-anchor="${near ? 'end' : 'start'}" style="fill:var(--accent)">${y0}</text>`; }
+  s += `<line id="cumCursor" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/><rect x="${L}" y="${T}" width="${W-L-Rm}" height="${H-T-B}" fill="transparent" id="cumHit"/>`;
+  svg.innerHTML = s;
+  const hit = $("cumHit"), cursor = $("cumCursor");
+  hit.addEventListener("pointermove", e => {
+    const bb = svg.getBoundingClientRect(), px = (e.clientX - bb.left) * W / bb.width;
+    const i = Math.max(0, Math.min(N-1, Math.round((px-L)/(W-L-Rm)*(N-1))));
+    cursor.setAttribute("x1", x(i)); cursor.setAttribute("x2", x(i)); cursor.setAttribute("opacity", 1);
+    const cTxt = cp && i < cp.length ? ` · ${dFR(CR[i].d)} : ${money(cp[i])}` : "";
+    $("cumTip").textContent = i <= li ? `${dFR(R[i].d)} · jour ${money(val(R[i]))} · cumul ${money(pts[i])}${cTxt}` : `${dFR(addDays(range.from, i))} · pas encore de données${cTxt}`;
+  });
+  hit.addEventListener("pointerleave", () => cursor.setAttribute("opacity", 0));
+}
+
+function drawMonths(R, C){
+  const full = fullYearView(), y0 = range.from.slice(0,4), m = new Map();
+  if (full && C) for (let mm = 1; mm <= 12; mm++) m.set(`${y0}-${String(mm).padStart(2,"0")}`, {v:0, c:0, has:false});
+  R.forEach(r => { const kk = r.d.slice(0,7); const o = m.get(kk) || {v:0, c:0, has:false}; o.v += val(r); o.has = true; m.set(kk, o); });
+  if (C){ const src = full ? C.full : C.same; src.forEach((c, i) => { const kk = full ? `${y0}-${c.d.slice(5,7)}` : (R[i] ? R[i].d.slice(0,7) : null); if (!kk || !m.has(kk)) return; m.get(kk).c += val(c); }); }
+  const keys = [...m.keys()].sort(), multi = new Set(keys.map(kk => kk.slice(0,4))).size > 1;
+  const max = Math.max(...keys.map(kk => Math.max(m.get(kk).v, m.get(kk).c)), 1);
+  $("months").innerHTML = keys.map(kk => { const o = m.get(kk); return `<div class="bar2"><span style="grid-row:span ${C ? 2 : 1}">${MN[+kk.slice(5)-1]}${multi ? " " + kk.slice(2,4) : ""}</span><span class="t"><span style="width:${(o.v/max*100).toFixed(1)}%"></span></span><span class="x">${o.has ? short(o.v) + " " + cur : "–"}</span>${C ? `<span class="t c"><span style="width:${(o.c/max*100).toFixed(1)}%"></span></span><span class="x c">${C.y} ${short(o.c)}</span>` : ''}</div>`; }).join("");
+}
+
+function heatColor(v){ if (v == null || isNaN(v)) return "transparent"; const st = [40,70,100,150,220]; const i = st.findIndex(t => v < t); return `var(--h${i === -1 ? 5 : i})`; }
+function drawHeat(R, nHist){
+  const svg = $("heat"), n = R.length;
+  $("heatTip").textContent = nHist ? `${nHist} jour${nHist > 1 ? "s" : ""} de la période sans détail par bloc (revenu journalier seulement, avant 2026). Survolez une case pour le détail.` : "Survolez une case pour le détail.";
+  $("heatEmpty").hidden = !!n; svg.style.display = n ? "" : "none";
+  if (!n){ svg.innerHTML = ""; $("legend").innerHTML = ""; $("heatTip").textContent = ""; return; }
+  const L = 44, W = Math.max(1040, L + 4 + n*3), cw = (W - L - 4) / n, ch = 16, T = 4, H = T + 6*ch + 22;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.minWidth = "760px";
+  let s = "";
+  BL.forEach((bk,j) => { s += `<text x="${L-6}" y="${T+j*ch+ch/2+3}" text-anchor="end">${bk}</text>`; });
+  R.forEach((r,i) => { for (let j=0;j<6;j++){ const v = r.ch ? r.ch[j] : null; s += `<rect x="${L+i*cw}" y="${T+j*ch}" width="${Math.max(cw-0.4, .6)}" height="${ch-1}" fill="${v == null ? 'none' : heatColor(v)}" ${v == null ? 'stroke="var(--line)" stroke-width=".6"' : ''} data-i="${i}" data-j="${j}"/>`; } });
+  if (n > 62) R.forEach((r,i) => { if (r.d.endsWith("-01")) s += `<text x="${L+i*cw}" y="${H-6}">${r.d.slice(5,7)}/${r.d.slice(2,4)}</text>`; });
+  else { const step = Math.max(1, Math.ceil(n/8)); R.forEach((r,i) => { if (i % step === 0) s += `<text x="${L+i*cw}" y="${H-6}">${dShort(r.d)}</text>`; }); }
+  svg.innerHTML = s;
+  svg.onpointermove = e => { const t = e.target; if (t.dataset && t.dataset.i){ const r = R[+t.dataset.i], j = +t.dataset.j; $("heatTip").textContent = r.ch ? `${dFR(r.d)} · bloc ${BL[j]} · ${fmt(r.ch[j],2)} EUR/MW (${fmt(r.ch[j]/4,2)} €/MW/h)` : `${dFR(r.d)} · pas de prix CH publié`; } };
+  $("legend").innerHTML = ["< 40","40–70","70–100","100–150","150–220","> 220"].map((l,i) => `<i style="background:var(--h${i})"></i>${l}`).join("&nbsp;&nbsp;") + "&nbsp;&nbsp;EUR/MW";
+}
+function drawRecent(R){
+  const last = R.slice(-10).reverse();
+  document.querySelector("#recent tbody").innerHTML = last.map(r => `<tr class="${r.fut ? 'fut' : ''} ${r.na ? 'na' : ''}"><td>${dFR(r.d)}${r.fut ? '<span class="pill">adjugé</span>' : ''}${r.na ? '<span class="pill na">sans CH</span>' : ''}</td>${(r.ch || [null,null,null,null,null,null]).map(v => `<td>${v == null ? '–' : fmt(v,1)}</td>`).join("")}<td>${fmt(val(r))}</td></tr>`).join("");
+}
+function drawBlocks(R){
+  const ok = R.filter(r => r.ch);
+  if (!ok.length){ $("blocks").innerHTML = `<p class="empty">Pas de détail par bloc sur cette période (il commence le 01.01.2026).</p>`; $("blocksNote").hidden = true; return; }
+  $("blocksNote").hidden = false;
+  const avg = BL.map((_,j) => ok.reduce((a,r) => a + r.ch[j], 0) / ok.length), max = Math.max(...avg, 1e-9);
+  $("blocks").innerHTML = BL.map((bk,j) => `<div class="bar"><span>${bk}</span><span class="t"><span style="width:${(avg[j]/max*100).toFixed(1)}%"></span></span><span class="x">${fmt(avg[j],1)} €</span></div>`).join("");
+}
+
+/* ---------- interactions ---------- */
+function saveP(){ try { localStorage.setItem("fcr-params", JSON.stringify({mw:$("pMW").value, av:$("pAvail").value, fee:$("pFee").value, cur, cmp:cmpYear, range})); } catch(e){} }
+["pMW","pAvail","pFee"].forEach(id => $(id).addEventListener("input", () => { render(); saveP(); }));
+$("pCmp").addEventListener("change", () => { cmpYear = $("pCmp").value; saveP(); render(); });
+$("dFrom").addEventListener("change", () => { if (isDay($("dFrom").value)){ range = { preset: "custom", from: $("dFrom").value, to: range.to }; render(); saveP(); } });
+$("dTo").addEventListener("change", () => { if (isDay($("dTo").value)){ range = { preset: "custom", from: range.from, to: $("dTo").value }; render(); saveP(); } });
+document.querySelectorAll(".presets button").forEach(bt => bt.addEventListener("click", () => { range = { preset: bt.dataset.p, from: "", to: "" }; render(); saveP(); }));
+const setCur = c => { cur = c; ["cCHF","fCHF"].forEach(id => $(id).setAttribute("aria-pressed", String(c === "CHF"))); ["cEUR","fEUR"].forEach(id => $(id).setAttribute("aria-pressed", String(c === "EUR"))); };
+$("cCHF").onclick = $("fCHF").onclick = () => { setCur("CHF"); saveP(); render(); };
+$("cEUR").onclick = $("fEUR").onclick = () => { setCur("EUR"); saveP(); render(); };
+const saveF = () => { try { const o = {}; for (const k in FX_IDS) o[k] = $(FX_IDS[k]).value; localStorage.setItem("fcr-flex", JSON.stringify(o)); } catch(e){} };
+Object.values(FX_IDS).forEach(id => $(id).addEventListener("input", () => { drawFlex(); saveF(); }));
+$("fReset").onclick = () => { for (const k in FX_IDS) $(FX_IDS[k]).value = FX_DEF[k]; drawFlex(); saveF(); };
+document.querySelectorAll(".tabs button").forEach(bt => bt.addEventListener("click", () => showPage(bt.dataset.pg)));
+try { const f = JSON.parse(localStorage.getItem("fcr-flex") || "null"); if (f) for (const k in FX_IDS) if (f[k] != null && f[k] !== "") $(FX_IDS[k]).value = f[k]; } catch(e){}
+{ let pg = location.hash === "#flex" ? "flex" : ""; if (!pg) { try { pg = localStorage.getItem("fcr-page") || "dash"; } catch(e){ pg = "dash"; } } showPage(pg); }
+try { const s = JSON.parse(localStorage.getItem("fcr-params") || "null"); if (s){ if (s.mw != null) $("pMW").value = s.mw; if (s.av != null) $("pAvail").value = s.av; if (s.fee != null) $("pFee").value = s.fee; if (s.cmp) cmpYear = String(s.cmp); if (s.cur === "EUR") setCur("EUR"); if (s.range && s.range.preset) range = { preset: s.range.preset, from: s.range.from || "", to: s.range.to || "" }; } } catch(e){}
+$("statusTxt").textContent = "Instantané du " + SNAPSHOT_AT;
+buildDays();
+render();
+
+(async () => {
+  let db = null; try { db = window.claude?.use ? await window.claude.use("db") : null; } catch(e) {}
+  if (!db) return;
+  db.doc("meta/status").onSnapshot(s => { const m = s.exists ? s.data() : null; if (m?.updatedAt){ $("statusTxt").textContent = "Mis à jour le " + m.updatedAt; $("dot").classList.add("live"); } }, () => {});
+  db.collection("history").onSnapshot(snap => { if (snap.empty) return; const h = {}; snap.docs.forEach(d => { h[d.id] = d.data(); }); HIST_RAW = h; buildDays(); render(); }, () => {});
+  db.collection("months").onSnapshot(snap => { if (snap.empty) return; const all = {}; snap.docs.forEach(d => Object.assign(all, d.data())); DATA = all; $("dot").classList.add("live"); buildDays(); render(); }, () => {});
+})();
+</script>
+
+
+</body></html>
