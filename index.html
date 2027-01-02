@@ -1,0 +1,34 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Dashboards</title>
+<style>
+:root{--bg:#F3F5F6;--surface:#fff;--ink:#16222B;--muted:#5A6A74;--line:#DCE2E6;--accent:#1D5F7A;--err:#C8102E}
+@media (prefers-color-scheme:dark){:root{--bg:#0F171C;--surface:#16222A;--ink:#E4ECF0;--muted:#94A6B0;--line:#27363F;--accent:#6FB3CF;--err:#F0566B}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px}
+form{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:18px;margin:0}p{margin:0;color:var(--muted);font-size:13px}
+input[type=password]{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label.r{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+button{font:600 14px inherit;padding:9px;border:0;border-radius:8px;background:var(--accent);color:var(--surface);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}#e{color:var(--err);min-height:18px}
+</style></head><body>
+<form id="f"><h1>Dashboards</h1><p>Page protégée. Entrez le mot de passe.</p>
+<input id="p" type="password" autocomplete="current-password" aria-label="Mot de passe" required autofocus>
+<label class="r"><input id="r" type="checkbox" checked> Se souvenir sur cet appareil</label>
+<button id="b">Ouvrir</button><p id="e" role="alert"></p></form>
+<script>
+const S="937+65uPXKQo4OFCS4Dc/Q==",V="t0jNebuRKMkYuKv2",C="MbjgtU+Viyr+OFSW8V42K/NRet3z3PdxKf70LfYQrnHTjKEUxKypkuGHRujBdkTF/sLL0rmrIZRnWTsj565aV8DEK3zLlVtNo8X2SPM8lhIu37espZzKn/ewpv9BCDsVYt5K+nYjlHsevAKeHfb/cy1FGytygNXexRBO9clCAPBCsMLcVL3QAxFfOw+u2XNPjEsQp+fiL6DqR11NGQupLaDyrxLDZ0PSKXItKV+Xk1xHWtU8BHJi9jBXnaEayeROilB4Mez6itXoXJy6rxO4ZQNbzMIvLOLxFklHEQHjLFRldMOwipTUS9olWygSb/XR4eHHXZqcsn9iNba9VWhquiNOP/cjanaChSpwlm+tn+ulxfFrzrfCQRkHCbc2SvmqHzz7vQ+JcQf3rgDVlmO/B+NYlCz6D+b+1d7TAmqbekVvXaYaZDlVY1m2d4PYlV4eo7ObsDxlI6a6Dr/QgW8FN6hb58GT+gcvI2oglc8mhvrkpewAM3lz+4km00Ikg8alTwOgcFnHVPRP/NZkt7HBICj10GdD/IjQSPPjM9Os4D9rKGmxN3gdcIjo04hYro1gYfDhv5O6ntd/AhQrs7M69fsdX8T7D731dTT5NNQsboJrWbjx8IsbPqKf82np12PJ6m1S0Yldc5y4LgDaecQoa3B41TCsEBBfaptGzEKOltcwgnSEOEnGw6x3PvozpN0mewPK00wlobEWkj3uyexJgn3c8nLNKE4qd5uT5I2BK7iYge+rnN64h4WLJBsOmfHOYbSpGi2bH6umr91xuInOeTfMzAaRiFHyhgy/vQD/igT1CAr2lwU=",IT=310000,K="dashboards-pw";
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){
+  const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(S),iterations:IT,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u(V)},k,u(C)));
+  document.open();document.write(h);document.close();
+}
+const st=(()=>{try{return localStorage.getItem(K)||sessionStorage.getItem(K)}catch(e){return null}})();
+if(st)open_(st).catch(()=>{try{localStorage.removeItem(K);sessionStorage.removeItem(K)}catch(e){}});
+document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const b=document.getElementById("b"),e=document.getElementById("e"),pw=document.getElementById("p").value;
+  b.disabled=true;e.textContent="";
+  try{const keep=document.getElementById("r").checked;await open_(pw);try{(keep?localStorage:sessionStorage).setItem(K,pw)}catch(_){}}
+  catch(_){e.textContent="Mot de passe incorrect.";b.disabled=false;}};
+</script></body></html>
